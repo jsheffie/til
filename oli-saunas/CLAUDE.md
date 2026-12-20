@@ -8,6 +8,7 @@ Notes for building the sauna and cold plunge Jeff bought from Öli Saunas (https
 - The heater is a Harvia KIP45W with a Xenio CX170 control. Any KIP-series or Xenio guide applies. It needs a 240V hookup.
 - The cold plunge is a stainless steel Barrel Cold Plunge with a Revive Core 0.8hp chiller.
 - The printed kit instructions are the authority. Use the videos only for extra detail.
+- Jeff already owns DeWalt 20V MAX batteries, so prefer DeWalt 20V MAX tools (bare tools or kits).
 - Öli's own YouTube videos are short time-lapses. Skip them when looking for how-to content.
 
 ## Files

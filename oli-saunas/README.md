@@ -45,8 +45,59 @@ I didn't find a video for the exact 4kW model, but these cover the same KIP heat
 
 The heater runs on 240V, so plan on an electrician for the hookup.
 
+## Ratchet straps: pull the boards tight before the steel bands
+
+The wall boards run front to back and wrap around the floor, both side walls and the roof, like a barrel.
+So a strap has to go **all the way around, including under the floor**, not just around the walls.
+
+- **Loop length: about 250" (about 21 ft).** The kit's 2 steel bands (part DET A2 in the parts list) are about 243.9" each.
+  A threaded rod about 9.85" long joins each band's two ends. The manual's dimension drawing (about 53" wide, about 82" tall including the base) gives a similar loop of about 240-245".
+- **Buy 2 endless-loop ratchet straps, 2" wide, 27 ft or longer.** Put one where each steel band goes.
+  A loop strap wraps the whole sauna and ratchets onto itself, and there's nothing to hook onto on a smooth cube.
+  A 20 ft strap is too short. The ratchet needs a couple of feet to wind up, plus slack to feed it under the floor between the two base beams.
+- **Protect the wood.** Put a scrap of wood or a folded towel under the ratchet so it doesn't dent the soft spruce.
+- **Order:** the CL3G build video's own correction ([12:57](https://www.youtube.com/watch?v=RxB6ty0h8gk&t=777s)) says to put the straps on and tighten first, then fit the steel bands.
+  At [19:28](https://www.youtube.com/watch?v=RxB6ty0h8gk&t=1168s) they pass the strap under the floor.
+  The video also says the steel bands may come out too long and need cutting down, and that a socket ratchet wrench makes tightening the band nuts much quicker.
+
+The 243.9" and 9.85" lengths are printed in the manual. The 250" loop is calculated from them.
+
+## Shopping list
+
+Prices checked 2026-12-20 during holiday sales. They change often.
+
+| # | Item | Why | Pick |
+|---|------|-----|------|
+| 1 | Rubber mallet | The manual says to use one to seat the boards. | A white or non-marring one. Black rubber can leave marks on pale wood. |
+| 2 | DeWalt cordless drill | Pre-drilling the 5/32" pilot holes and driving about 300 screws. | DCK225D2 ATOMIC kit at Home Depot, **$149** (normally $249). It comes with a drill/driver **and an impact driver**, plus 2 batteries and a charger. Drill the pilot holes with one and drive screws with the other, with no bit swapping. |
+| 3 | Right-angle drill/driver | Driving screws in tight spots. | DCD740B, bare tool: **$154.96 at Home Depot**, $179 at Lowe's. A cheaper option is the DeWalt DWAMRA right-angle attachment ($29.97 at Home Depot), which fits the drill or impact driver. |
+| 4 | Tin snips | The video says the steel bands may be too long and need cutting down. | Straight-cut aviation snips. |
+| 5 | Level, 30" | Leveling the base. The manual says to use a level at several steps. | 30" works. A 48" level can reach across both base beams, which sit 42.68" apart. |
+| 6 | 2 endless-loop ratchet straps | See the ratchet straps section above. | 2" wide, 27 ft or longer. |
+| 7 | 5/32" drill bit | The manual says to pre-drill 5/32" holes for the benches, door and trim. | Get two, in case one breaks. |
+| 8 | Socket ratchet wrench | Tightening the steel band nuts. Recommended in the build video. | Fit it to the nuts on the band's threaded rod. Keep a crescent wrench to hold the other nut. |
+
+### Home Depot or Lowe's for the DeWalt tools
+
+**Home Depot.** For the drill, the two stores are even: Lowe's has a matching DeWalt brushless drill + impact kit (DCK227D2) at the same $149.
+The right-angle drill is $24 cheaper at Home Depot.
+Third-party guides say both chains match each other's price on an identical in-stock item. But each sells its own exclusive kit model numbers, so matching rarely applies to kits.
+
+Notes:
+
+- **A kit with batteries can cost less than the bare tool.** The bare ATOMIC drill (DCD794B) is $149 at Home Depot, but the same drill with a battery and charger (DCD794D1) is $99. Extra batteries never hurt.
+- **One tool for both jobs:** the DCD803B ATOMIC multi-head drill ($199 at Home Depot, normally $249) comes with swappable heads, including a right-angle head. It covers items 2 and 3 but has no impact driver.
+- These are all 20V MAX tools. They work with DeWalt 20V MAX and FLEXVOLT batteries, but not the 12V ones.
+
+### Already in the kit or probably already owned
+
+- **In the kit:** PH2 and Torx T10/T15/T20/T25 bits, all screws and roofing nails, underlay felt and shingles.
+- **From the manual's tool list:** measuring tape, marker, circular saw, hammer, crescent wrench, utility knife, screwdriver, and an extra pair of hands.
+- **For the door:** 3 mm and 5 mm hex keys, to adjust the hinges.
+- **For later:** the manual recommends treating all the wood after assembly, and applying a wood preservative at least once a year.
+
 ## Other references
 
-- [CL3G installation manual on manuals.plus](https://manuals.plus/m/32e7aee2f81b29ce7300e13d1870a582c0aedaaf710c214b41fe1dd5b172e5f4) - a copy of the manual, in case the printed one goes missing. Its tool list: measuring tape, marker pen, circular saw, water level, hammer, drill.
+- [CL3G installation manual on manuals.plus](https://manuals.plus/m/32e7aee2f81b29ce7300e13d1870a582c0aedaaf710c214b41fe1dd5b172e5f4) - a copy of the manual, in case the printed one goes missing. Its tool list: measuring tape, marker pen, circular saw, water level, hammer, extra hands, drill, crescent wrench, utility knife, rubber mallet, screwdriver.
 - [Haven of Heat CL3G review](https://havenofheat.com/blogs/sauna-guides/saunalife-cl3g-review) - estimates 2-6 hours of assembly with a helper for owners with basic DIY skills. That's a reviewer's estimate.
 - [Öli Saunas YouTube channel](https://www.youtube.com/@%C3%96liSaunasStore) - the short time-lapses.
