@@ -1,0 +1,22 @@
+# Öli Saunas: backyard sauna + cold plunge build
+
+Notes for building the sauna and cold plunge Jeff bought from Öli Saunas (https://www.olisaunas.com/) in Nov 2026.
+
+## Key facts
+
+- The sauna is the **SaunaLife CL3G** cube sauna, which Öli sells under its own name. To find manuals, videos and parts, search for "SaunaLife CL3G", not "Öli". The CL4G and CL5G are larger models built the same way.
+- The heater is a Harvia KIP45W with a Xenio CX170 control. Any KIP-series or Xenio guide applies. It needs a 240V hookup.
+- The cold plunge is a stainless steel Barrel Cold Plunge with a Revive Core 0.8hp chiller.
+- The printed kit instructions are the authority. Use the videos only for extra detail.
+- Öli's own YouTube videos are short time-lapses. Skip them when looking for how-to content.
+
+## Files
+
+- `README.md` - overview and which build videos to watch first. Keep it in sync with `build-videos.md`.
+- `order-331670.md` - what was bought, prices and shipping status.
+- `build-videos.md` - vetted YouTube build guides, with chapter timestamps for the main CL3G video.
+
+## Rules
+
+- This repo is public on GitHub (jsheffie/til). Never write order links (they carry an access token), addresses, phone numbers or payment details here.
+- The Öli order page link expires. Products and prices stay visible, but contact and shipping details need a sign-in, which only Jeff can do.
