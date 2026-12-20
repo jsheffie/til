@@ -69,12 +69,12 @@ Prices checked 2026-12-20 during holiday sales. They change often.
 | # | Item | Why | Pick |
 |---|------|-----|------|
 | 1 | Rubber mallet | The manual says to use one to seat the boards. | A white or non-marring one. Black rubber can leave marks on pale wood. |
-| 2 | DeWalt cordless drill | Pre-drilling the 5/32" pilot holes and driving about 300 screws. | DCK225D2 ATOMIC kit at Home Depot, **$149** (normally $249). It comes with a drill/driver **and an impact driver**, plus 2 batteries and a charger. Drill the pilot holes with one and drive screws with the other, with no bit swapping. |
-| 3 | Right-angle drill/driver | Driving screws in tight spots. | DCD740B, bare tool: **$154.96 at Home Depot**, $179 at Lowe's. A cheaper option is the DeWalt DWAMRA right-angle attachment ($29.97 at Home Depot), which fits the drill or impact driver. |
+| 2 | DeWalt cordless drill | Pre-drilling the 5/32" pilot holes and driving about 300 screws. | [DCK225D2 ATOMIC kit](https://www.homedepot.com/p/DEWALT-ATOMIC-20-Volt-MAX-Lithium-Ion-Cordless-Combo-Kit-2-Tool-with-2-2-0Ah-Batteries-Charger-and-Bag-DCK225D2/322138483) at Home Depot, **$149** (normally $249). It comes with a drill/driver **and an impact driver**, plus 2 batteries and a charger. Drill the pilot holes with one and drive screws with the other, with no bit swapping. |
+| 3 | Right-angle drill/driver | Driving screws in tight spots. | **Buying from Home Depot, one of these:** [DCD740B right-angle drill](https://www.homedepot.com/p/DEWALT-20V-MAX-Cordless-3-8-in-Right-Angle-Drill-Driver-Tool-Only-DCD740B/203316372), tool only, **$154.96** ($179 at Lowe's). Or [DCD740B with a 21-piece drill bit set](https://www.homedepot.com/p/DEWALT-20V-MAX-Cordless-3-8-in-Right-Angle-Drill-Driver-Tool-Only-and-Black-and-Gold-Drill-Bit-Set-21-Piece-DCD740BW1181/316928663), **$160.97**: the set includes the 5/32" bit from item 7. Or the [DCD803B multi-head drill](https://www.homedepot.com/p/DEWALT-ATOMIC-20V-MAX-1-2-in-Multi-Head-Drill-Driver-Tool-Only-DCD803B/331514472), **$199** (see below). A cheaper option is the DeWalt DWAMRA right-angle attachment ($29.97 at Home Depot), which fits the drill or impact driver. |
 | 4 | Tin snips | The video says the steel bands may be too long and need cutting down. | Straight-cut aviation snips. |
 | 5 | Level, 30" | Leveling the base. The manual says to use a level at several steps. | 30" works. A 48" level can reach across both base beams, which sit 42.68" apart. |
 | 6 | 2 endless-loop ratchet straps | See the ratchet straps section above. | 2" wide, 27 ft or longer. |
-| 7 | 5/32" drill bit | The manual says to pre-drill 5/32" holes for the benches, door and trim. | Get two, in case one breaks. |
+| 7 | 5/32" drill bit | The manual says to pre-drill 5/32" holes for the benches, door and trim. | Get two, in case one breaks. Already covered if you buy the DCD740B with the drill bit set (item 3). |
 | 8 | Socket ratchet wrench | Tightening the steel band nuts. Recommended in the build video. | Fit it to the nuts on the band's threaded rod. Keep a crescent wrench to hold the other nut. |
 
 ### Home Depot or Lowe's for the DeWalt tools
@@ -86,7 +86,7 @@ Third-party guides say both chains match each other's price on an identical in-s
 Notes:
 
 - **A kit with batteries can cost less than the bare tool.** The bare ATOMIC drill (DCD794B) is $149 at Home Depot, but the same drill with a battery and charger (DCD794D1) is $99. Extra batteries never hurt.
-- **One tool for both jobs:** the DCD803B ATOMIC multi-head drill ($199 at Home Depot, normally $249) comes with swappable heads, including a right-angle head. It covers items 2 and 3 but has no impact driver.
+- **One tool for both jobs:** the [DCD803B ATOMIC multi-head drill](https://www.homedepot.com/p/DEWALT-ATOMIC-20V-MAX-1-2-in-Multi-Head-Drill-Driver-Tool-Only-DCD803B/331514472) ($199 at Home Depot, normally $249) comes with swappable heads, including a right-angle head. It covers items 2 and 3 but has no impact driver.
 - These are all 20V MAX tools. They work with DeWalt 20V MAX and FLEXVOLT batteries, but not the 12V ones.
 
 ### Already in the kit or probably already owned
