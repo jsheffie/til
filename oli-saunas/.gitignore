@@ -1,0 +1,3 @@
+# Vendor manuals are copyrighted and large: keep them local only.
+# See "Manuals" in README.md for where to download them.
+*.pdf

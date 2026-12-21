@@ -16,6 +16,7 @@ Notes for building the sauna and cold plunge Jeff bought from Öli Saunas (https
 - `README.md` - overview and which build videos to watch first. Keep it in sync with `build-videos.md`.
 - `order-331670.md` - what was bought, prices and shipping status.
 - `build-videos.md` - vetted YouTube build guides, with chapter timestamps for the main CL3G video.
+- `*.pdf` - vendor manuals, git-ignored (copyrighted). The README "Manuals" section says where to download each one.
 
 ## Rules
 
