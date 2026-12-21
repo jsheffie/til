@@ -4,6 +4,7 @@ Researched 2026-12-20. Notes for building the cube sauna and cold plunge bought 
 
 - [order-331670.md](./order-331670.md) - what was bought, prices and shipping status.
 - [build-videos.md](./build-videos.md) - every video found, with lengths, and the chapter list of the main CL3G build video.
+- [Manuals](#manuals) - where to download the vendor manuals. PDFs in this folder are git-ignored.
 
 ## The one thing to know: it's a SaunaLife CL3G
 
@@ -96,8 +97,29 @@ Notes:
 - **For the door:** 3 mm and 5 mm hex keys, to adjust the hinges.
 - **For later:** the manual recommends treating all the wood after assembly, and applying a wood preservative at least once a year.
 
+## Manuals
+
+PDF manuals are kept in this folder for offline use but are **not committed**: they're the vendors' copyrighted files, and `.gitignore` excludes `*.pdf` here.
+After a fresh clone, download them again: the chiller manual with the command below, and the sauna manual in a browser.
+
+| Product | Manual | Saved as |
+|---------|--------|----------|
+| Revive Core .8hp chiller | Revive's "Gen 2 Chiller User Manual", edition dated 06/27/2025 ([PDF](https://cdn.shopify.com/s/files/1/0686/6780/1902/files/Gen_2_Chiller_User_Manual_062725_final_.docx_1.pdf?v=1756940531)). Find it on Revive's [product manuals page](https://reviveplunge.com/pages/product-manual), under the ".8HP CORE CHILLER GUIDE" button. | `revive-core-chiller-manual-2025-06-27.pdf` |
+| SaunaLife CL3G sauna | "Cube Luxury Series CL3G Outdoor Sauna" installation manual, Rev 2.0, 04/2025 ([PDF on manuals.plus](https://manuals.plus/m/32e7aee2f81b29ce7300e13d1870a582c0aedaaf710c214b41fe1dd5b172e5f4.pdf)). The printed copy ships with the kit. | `saunalife-cl3g-manual-rev2.0.pdf` (not downloaded yet: open the link in a browser and save it) |
+
+```sh
+cd oli-saunas
+curl -sSL -o revive-core-chiller-manual-2025-06-27.pdf \
+  "https://cdn.shopify.com/s/files/1/0686/6780/1902/files/Gen_2_Chiller_User_Manual_062725_final_.docx_1.pdf?v=1756940531"
+```
+
+Notes:
+
+- **Chiller: use the 2025 edition.** Revive also hosts an older Gen 2 manual dated 08/08/2024. The 2025 edition adds a drain and refill every 2-3 months, a descaling deep clean every 6 months, and a "Seasonal Guidelines" section with winter freeze steps.
+- **Chiller: Revive's manuals page changes.** If the PDF link stops working, look up the current file behind the ".8HP CORE CHILLER GUIDE" button.
+- **CL3G sauna: manuals.plus blocks scripts.** `curl` gets a "Securing your connection" check page instead of the PDF, even with a browser user agent. Open the PDF link in a browser and save it from there. The PDF's diagrams are images, so read them in a PDF viewer, not as text. Its tool list: measuring tape, marker pen, circular saw, water level, hammer, extra hands, drill, crescent wrench, utility knife, rubber mallet, screwdriver.
+
 ## Other references
 
-- [CL3G installation manual on manuals.plus](https://manuals.plus/m/32e7aee2f81b29ce7300e13d1870a582c0aedaaf710c214b41fe1dd5b172e5f4) - a copy of the manual, in case the printed one goes missing. Its tool list: measuring tape, marker pen, circular saw, water level, hammer, extra hands, drill, crescent wrench, utility knife, rubber mallet, screwdriver.
 - [Haven of Heat CL3G review](https://havenofheat.com/blogs/sauna-guides/saunalife-cl3g-review) - estimates 2-6 hours of assembly with a helper for owners with basic DIY skills. That's a reviewer's estimate.
 - [Öli Saunas YouTube channel](https://www.youtube.com/@%C3%96liSaunasStore) - the short time-lapses.
