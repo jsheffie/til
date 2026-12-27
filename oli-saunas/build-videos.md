@@ -56,7 +56,7 @@ The chapters flagged by the channel itself are marked "Important".
 
 ## Harvia KIP45W heater and Xenio CX170 control
 
-No video uses the exact 4kW KIP45W, but the KIP heaters are built the same way at every size, and the Xenio CX170 control is shared across Harvia heaters.
+No video uses the exact KIP45W (4.5 kW per Harvia's manual; Öli lists it as 4kW), but the KIP heaters are built the same way at every size, and the Xenio CX170 control is shared across Harvia heaters.
 Have a licensed electrician do the 240V hookup. Follow Harvia's printed manual where it differs from a video, especially on clearances and wire sizes.
 Searched 2026-12-24.
 
