@@ -37,14 +37,15 @@ Good for seeing a step from another angle:
 
 ### Heater and controls (Harvia KIP45W + Xenio CX170)
 
-I didn't find a video for the exact 4kW model, but these cover the same KIP heater series and Xenio controller:
+I didn't find a video for the exact 4kW model, but these cover the same KIP heater series and Xenio controller (more in [build-videos.md](./build-videos.md)):
 
-- [KIP 8kW Wi-Fi heater installation](https://www.youtube.com/watch?v=NRBCAjP0oic) (Redwood Outdoors) is the closest match to this heater.
-- [Xenio control installation](https://www.youtube.com/watch?v=e3LOemiOS-U) shows mounting and wiring the control panel.
-- [CX170 One Group](https://www.youtube.com/watch?v=X6rtyV0twT0) covers the CX170 control specifically.
-- [Wi-Fi app setup](https://www.youtube.com/watch?v=leFx1mWR3NU) shows pairing with the MyHarvia app.
+- [KIP 8kW Wi-Fi heater installation](https://www.youtube.com/watch?v=NRBCAjP0oic) (Redwood Outdoors, 9 min) is the closest match to this heater.
+- [KIP series installation](https://www.youtube.com/watch?v=e_4jPk1-Bro) (The Sauna Place, 7 min) shows hanging the heater and loading the stones. It's the knob-control model, so skip its wiring.
+- [KIP sensor installation](https://www.youtube.com/watch?v=tniPevjFrCM) (2 min) shows placing the temperature sensor.
+- [Xenio Wi-Fi kit](https://www.youtube.com/watch?v=YQUn-UYDOwM) (Harvia, 1 min). Harvia says it works with CX170 controls made in 2020 or later.
+- [Wi-Fi app setup](https://www.youtube.com/watch?v=leFx1mWR3NU) (4 min) shows pairing with the MyHarvia app.
 
-The heater runs on 240V, so plan on an electrician for the hookup.
+The heater runs on 240V, so plan on an electrician for the hookup. If a video disagrees with Harvia's printed manual, follow the manual.
 
 ## Ratchet straps: pull the boards tight before the steel bands
 
