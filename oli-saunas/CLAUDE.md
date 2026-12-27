@@ -5,7 +5,8 @@ Notes for building the sauna and cold plunge Jeff bought from Öli Saunas (https
 ## Key facts
 
 - The sauna is the **SaunaLife CL3G** cube sauna, which Öli sells under its own name. To find manuals, videos and parts, search for "SaunaLife CL3G", not "Öli". The CL4G and CL5G are larger models built the same way.
-- The heater is a Harvia KIP45W with a Xenio CX170 control. Any KIP-series or Xenio guide applies. It needs a 240V hookup.
+- The heater is a Harvia KIP-45-W1 (4.5 kW per Harvia, though Öli lists it as 4kW). It comes with a Xenio CX170-U1-15-XW power unit and a CX004WIFI panel. Any KIP-series or Xenio guide applies. It needs a 240V hookup.
+- Harvia says the power unit and panel must not be installed outdoors. The SaunaLife LED light system's 120V power supply and RF driver share the power unit's box. See the README "Weatherproof boxes" section.
 - The cold plunge is a stainless steel Barrel Cold Plunge with a Revive Core 0.8hp chiller.
 - The printed kit instructions are the authority. Use the videos only for extra detail.
 - Jeff already owns DeWalt 20V MAX batteries, so prefer DeWalt 20V MAX tools (bare tools or kits).

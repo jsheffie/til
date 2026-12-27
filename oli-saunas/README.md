@@ -4,6 +4,7 @@ Researched 2026-12-20. Notes for building the cube sauna and cold plunge bought 
 
 - [order-331670.md](./order-331670.md) - what was bought, prices and shipping status.
 - [build-videos.md](./build-videos.md) - every video found, with lengths, and the chapter list of the main CL3G build video.
+- [Weatherproof boxes](#weatherproof-boxes-for-the-xenio-power-unit-and-control-panel) - what the Harvia electronics and the LED light power supply need outdoors.
 - [Manuals](#manuals) - where to download the vendor manuals. PDFs in this folder are git-ignored.
 
 ## The one thing to know: it's a SaunaLife CL3G
@@ -37,7 +38,7 @@ Good for seeing a step from another angle:
 
 ### Heater and controls (Harvia KIP45W + Xenio CX170)
 
-I didn't find a video for the exact 4kW model, but these cover the same KIP heater series and Xenio controller (more in [build-videos.md](./build-videos.md)):
+I didn't find a video for the exact 4.5 kW model (Öli lists it as 4kW, but Harvia's manual rates the KIP-45-W1 at 4.5 kW), but these cover the same KIP heater series and Xenio controller (more in [build-videos.md](./build-videos.md)):
 
 - [KIP 8kW Wi-Fi heater installation](https://www.youtube.com/watch?v=NRBCAjP0oic) (Redwood Outdoors, 9 min) is the closest match to this heater.
 - [KIP series installation](https://www.youtube.com/watch?v=e_4jPk1-Bro) (The Sauna Place, 7 min) shows hanging the heater and loading the stones. It's the knob-control model, so skip its wiring.
@@ -98,24 +99,83 @@ Notes:
 - **For the door:** 3 mm and 5 mm hex keys, to adjust the hinges.
 - **For later:** the manual recommends treating all the wood after assembly, and applying a wood preservative at least once a year.
 
+## Weatherproof boxes for the Xenio power unit and control panel
+
+Harvia's KIP manual says the control panel and the power unit "must be installed in a dry place ... not outdoors".
+The CL3G has no changing room, so whatever goes on the outside walls needs a weatherproof box. Sizes and limits below are from the Harvia manuals in the [Manuals](#manuals) section.
+Checked 2026-12-27.
+
+| | Power unit (Xenio CX170-U1-15) | Control panel (Xenio WiFi CX004WIFI) |
+|---|---|---|
+| Size | 10.6" x 3.0" x 10.6" (270 x 75 x 270 mm) per the manual. Measured on the unit: 10.5" x 10.5" x 3". | 3.3" x 0.9" x 4.3" (85 x 24 x 110 mm) |
+| Where Harvia allows it | Outside the sauna room, dry, above 32°F (0°C). Not embedded in a wall: it needs air around it or it overheats. | Dressing room, washroom or living area. **Also allowed inside the sauna room**, at most 1 m (39") off the floor and at least the heater's safety distance from it. |
+| Weather limits | Ambient above 32°F (0°C) | 32-158°F (0-70°C), humidity max 99% non-condensing |
+| Wires | 240V supply, heater supply, temperature sensor lead about 13 ft (4 m), data cable to the panel | Data cable: 16 ft (5 m) in the box. Harvia sells a 33 ft (10 m) extension (WX313). Max 82 ft (25 m) total. |
+
+**First choice for the panel: inside the sauna, no box at all.** Harvia's panel manual allows it under 39" from the floor, away from the heater, and recommends flush mounting where water might splash.
+It skips a box entirely and reaches Wi-Fi through the glass front. Test the Wi-Fi at the spot first: turn off mobile data on your phone and see if the app works there.
+
+**If the panel goes outside, use The Sauna Place's [Outdoor Sauna Digital Controller Waterproof Enclosure Kit](https://www.saunaplace.com/products/outdoor-sauna-digital-controller-waterproof-enclosure-kit), $89.**
+It's made for Harvia Xenio panels: IP67 polycarbonate, 5.91" x 5.91" x 3.54", hinged and lockable, with 2 cable glands. Any box for the panel **must be plastic, not metal**: the Wi-Fi radio is in the panel, and a metal box blocks it.
+
+**Power unit box: a NEMA 4X (or 3R) non-metallic box, about 18" x 16" x 8" (16" x 14" x 8" at the least).** It also holds the SaunaLife LED light system's power supply and RF driver (see below).
+
+- **Size it well above the unit.** The power unit alone needs about 16" x 12": a 12" x 12" box is too tight around a 10.5" square unit once the conduit fittings and 240V wiring go in, and the unit needs air around it. Salus Saunas' box for the KIP alone is 16.2" x 12.2" x 7.1". The LED power supply, the RF driver and a 120V outlet need about 5" more beside or below the power unit, and the power supply adds heat.
+- **It must be plastic or fiberglass, not metal.** The LED dimming remote talks to the RF driver by 2.4 GHz radio (about 98 ft range), and a metal box would block it.
+- **Let the electrician choose or approve it.** It carries 240V and 120V, so it's part of their permit and inspection, and inspectors look for a UL-listed box. Many cheap IP66/IP67 boxes on Amazon and on Lowe's marketplace don't show a UL listing.
+- **Mount it on the shady side**, close enough to the heater for the sensor lead (about 13 ft). The LED system comes with a 30 ft light cable.
+- **If winters freeze where you are**, note the Harvia manual's 32°F minimum, and ask the electrician whether the unit should go inside a heated building instead.
+
+### SaunaLife LED light system in the same box
+
+Jeff also has the SaunaLife "Sauna Led Light System" (White LED, printed manual REV 3.0, 12/2025): a dimming remote, an RF driver/receiver, a 120V power supply brick with an AC cord, a 4-way splitter, a 30 ft light cable and an LED strip.
+
+- **The power supply and RF driver need a waterproof box.** An older edition of the SaunaLife manual (2023, online) says the RF driver and power supply "may be installed outdoors but must be protected from rain and snow", in a waterproof electrical enclosure. Both are rated IP20 (not water-resistant). The printed REV 3.0 manual is the authority for your exact model.
+- **It needs a 120V outlet.** The power supply plugs in, so the electrician needs to put a 120V receptacle in the box (GFCI-protected outdoors) or wire it another way. Harvia's KIP manual says no receptacle may go inside the sauna room, so the outside box is the place for it.
+- **Optional: let the Xenio control the lights.** The CX170 power unit has a lighting output (120V, max 100 W). The Xenio panel and the MyHarvia app can switch it, and it can turn on automatically with the heater. Feeding the LED power supply from it would put the lights on the same app. Check the power supply's label for its wattage (the older edition's was 90 W) and ask the electrician. The SaunaLife remote would still dim.
+
+Options found:
+
+| Option | Price | Notes |
+|--------|------:|-------|
+| Your electrician's supply-house box (e.g. Allied Moulded, Carlon or Hubbell-Wiegmann polycarbonate or fiberglass, NEMA 4X, about 18x16x8) | varies | The safest route: listed, and they wire it anyway. |
+| [Mecale 16x12x8 fiberglass NEMA 4X box](https://www.lowes.com/pd/Mecale-16-in-x-12-in-x-8-in-Fiberglass-NEMA-4X-Electrical-Enclosure-IP66-Hinged-Lockable-Junction-Box-with-Mounting-Plate/9438839) at Lowe's | $99 | Big enough for the power unit alone, but tight with the LED power supply and an outlet added. IP66, mounting plate, lockable. A third-party marketplace seller, and the listing doesn't mention a UL listing. Ask the electrician. |
+| [Salus Saunas box set for the Harvia KIP](https://salussaunas.com/products/waterproof-boxes-for-main-modules-wifi-controllers) | $450 | A power unit box (16.2" x 12.2" x 7.1") plus a panel box. IP67, UV-stabilized polycarbonate, clear or opaque door. Purpose-made but pricey, and sized for the power unit only, not the LED power supply too. |
+
+Home Depot's search and product pages wouldn't load during this check, so no Home Depot prices here. Redwood Outdoors' "Weatherproof Box Set x Harvia KIP Wi-Fi" is no longer on their site.
+
 ## Manuals
 
 PDF manuals are kept in this folder for offline use but are **not committed**: they're the vendors' copyrighted files, and `.gitignore` excludes `*.pdf` here.
-After a fresh clone, download them again: the chiller manual with the command below, and the sauna manual in a browser.
+After a fresh clone, download them again: the chiller, Harvia and SaunaLife LED manuals with the commands below, and the sauna manual in a browser.
 
 | Product | Manual | Saved as |
 |---------|--------|----------|
 | Revive Core .8hp chiller | Revive's "Gen 2 Chiller User Manual", edition dated 06/27/2025 ([PDF](https://cdn.shopify.com/s/files/1/0686/6780/1902/files/Gen_2_Chiller_User_Manual_062725_final_.docx_1.pdf?v=1756940531)). Find it on Revive's [product manuals page](https://reviveplunge.com/pages/product-manual), under the ".8HP CORE CHILLER GUIDE" button. | `revive-core-chiller-manual-2025-06-27.pdf` |
+| Harvia KIP-45-W1 heater (also covers the CX170-U1 wiring) | "Owner's/Operator's Manual", KIP heaters, code Y05-0623. The printed copy is the 26092023 (Sept 26, 2023) edition, in English and French. That exact edition isn't online. The closest is the 17082023 edition, English only ([PDF](https://cdn.shopify.com/s/files/1/0099/5819/5264/files/Harvia_KIP_Sauna_Heater_Manual_2023_v.1.pdf)). The 02052023 English and French edition is also online ([PDF](https://cdn.shopify.com/s/files/1/0555/6355/0889/files/Kip_USA_CN_ENFR_Y05-0623_02052023.pdf)). | `harvia-kip-heater-manual-y05-0623-2023-08-17.pdf` |
+| Harvia Xenio CX170-U1-15 power unit | "Instructions for Installation and Use of Control Unit", CX170-U1/U1-15/U3/U3-15, 07052020/Y05-0653 ([PDF](https://cdn.shopify.com/s/files/1/0720/7695/1854/files/XENIO_HARVIA_KIP..pdf)). Not in the photos of the box contents, so it may be inside the power unit's own box. Its Table 2b and Figure 6b are the wiring for the **-15** version, which is the one in the kit. | `harvia-xenio-cx170-power-unit-manual-y05-0653.pdf` |
+| Harvia Xenio WiFi CX004WIFI control panel | "Instructions for Installation and Use of Control Panel", 14122021/Y05-0954. **Exact match** for the printed copy ([PDF](https://cdn.shopify.com/s/files/1/0542/4037/9061/files/Harvia-CX004WIFI-IOM.pdf)). Its compatibility table lists the CX170-U1-15-XW. | `harvia-xenio-wifi-cx004wifi-manual-y05-0954.pdf` |
+| SaunaLife LED light system (White LED) | The printed "Sauna Led Light System Installation and Operation Manual", REV 3.0_12/2025, isn't online. The closest found is the older 2023 "G2/G4 Series LED Lightbar System" manual ([PDF](https://cdn.shopify.com/s/files/1/0230/2866/2350/files/SaunaLife-Sauna-G2-G4-Series-LED-Lightbar-System.pdf)). It's a light-bar version of the same RF driver and power supply setup, so use it for general reference only. | `saunalife-led-lightbar-manual-2023-older-edition.pdf` |
 | SaunaLife CL3G sauna | "Cube Luxury Series CL3G Outdoor Sauna" installation manual, Rev 2.0, 04/2025 ([PDF on manuals.plus](https://manuals.plus/m/32e7aee2f81b29ce7300e13d1870a582c0aedaaf710c214b41fe1dd5b172e5f4.pdf)). The printed copy ships with the kit. | `saunalife-cl3g-manual-rev2.0.pdf` (not downloaded yet: open the link in a browser and save it) |
 
 ```sh
 cd oli-saunas
 curl -sSL -o revive-core-chiller-manual-2025-06-27.pdf \
   "https://cdn.shopify.com/s/files/1/0686/6780/1902/files/Gen_2_Chiller_User_Manual_062725_final_.docx_1.pdf?v=1756940531"
+curl -sSL -o harvia-kip-heater-manual-y05-0623-2023-08-17.pdf \
+  "https://cdn.shopify.com/s/files/1/0099/5819/5264/files/Harvia_KIP_Sauna_Heater_Manual_2023_v.1.pdf"
+curl -sSL -o harvia-xenio-cx170-power-unit-manual-y05-0653.pdf \
+  "https://cdn.shopify.com/s/files/1/0720/7695/1854/files/XENIO_HARVIA_KIP..pdf"
+curl -sSL -o harvia-xenio-wifi-cx004wifi-manual-y05-0954.pdf \
+  "https://cdn.shopify.com/s/files/1/0542/4037/9061/files/Harvia-CX004WIFI-IOM.pdf"
+curl -sSL -o saunalife-led-lightbar-manual-2023-older-edition.pdf \
+  "https://cdn.shopify.com/s/files/1/0230/2866/2350/files/SaunaLife-Sauna-G2-G4-Series-LED-Lightbar-System.pdf"
 ```
 
 Notes:
 
+- **Harvia: the code on the back page identifies the edition.** It's printed as date/code, e.g. 26092023/Y05-0623. The Y05 number is the document, and the date is the edition. These PDFs are copies hosted by Harvia dealers. Harvia's own media bank is at mediabank.harvia.com.
+- **Harvia Wi-Fi compatibility check:** the panel manual says a CX1502401-15 power unit works with Xenio WiFi if its power unit serial number ("SN PU" on the unit's label) is 2036000001 or higher. The kit was sold as a Wi-Fi set (the -XW on the label), so it should pass. Check the label anyway.
 - **Chiller: use the 2025 edition.** Revive also hosts an older Gen 2 manual dated 08/08/2024. The 2025 edition adds a drain and refill every 2-3 months, a descaling deep clean every 6 months, and a "Seasonal Guidelines" section with winter freeze steps.
 - **Chiller: Revive's manuals page changes.** If the PDF link stops working, look up the current file behind the ".8HP CORE CHILLER GUIDE" button.
 - **CL3G sauna: manuals.plus blocks scripts.** `curl` gets a "Securing your connection" check page instead of the PDF, even with a browser user agent. Open the PDF link in a browser and save it from there. The PDF's diagrams are images, so read them in a PDF viewer, not as text. Its tool list: measuring tape, marker pen, circular saw, water level, hammer, extra hands, drill, crescent wrench, utility knife, rubber mallet, screwdriver.
