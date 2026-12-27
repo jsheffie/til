@@ -5,6 +5,7 @@ Researched 2026-12-20. Notes for building the cube sauna and cold plunge bought 
 - [order-331670.md](./order-331670.md) - what was bought, prices and shipping status.
 - [build-videos.md](./build-videos.md) - every video found, with lengths, and the chapter list of the main CL3G build video.
 - [Weatherproof boxes](#weatherproof-boxes-for-the-xenio-power-unit-and-control-panel) - what the Harvia electronics and the LED light power supply need outdoors.
+- [Temperature guide](#using-the-sauna-temperature-guide) - how hot it gets and what temperatures to use.
 - [Manuals](#manuals) - where to download the vendor manuals. PDFs in this folder are git-ignored.
 
 ## The one thing to know: it's a SaunaLife CL3G
@@ -115,6 +116,14 @@ Checked 2026-12-27.
 **First choice for the panel: inside the sauna, no box at all.** Harvia's panel manual allows it under 39" from the floor, away from the heater, and recommends flush mounting where water might splash.
 It skips a box entirely and reaches Wi-Fi through the glass front. Test the Wi-Fi at the spot first: turn off mobile data on your phone and see if the app works there.
 
+Placing the panel inside the sauna:
+
+- **Lower is cooler.** The panel is rated to 158°F (70°C). 39" (1 m) is Harvia's maximum height, not a target. About 24-30" off the floor gives more margin, because hot air rises.
+- **Away from the heater:** at least the heater's safety distance, never above it, and out of direct line of the stones. Radiant heat from the stones warms surfaces more than the air temperature suggests. Keep it out of the splash zone when pouring water on the stones.
+- **Test the spot before mounting.** Tape a min/max thermometer there and run the sauna at 194°F for a full hour. Mount the panel there only if the reading stays well under 158°F. SaunaLife's LED manual gives the same advice for its parts, and keeps its 131°F-rated receiver at most 20" off the floor.
+- **Surface mount it.** The CL3G walls are solid boards, so Harvia's recommended flush mounting would cut through to the outside. Have the electrician run the data cable through a sealed hole from the outside box.
+- **Not on or next to the glass front.** In cold weather, steam can condense on cold surfaces near the glass, and the panel is rated for non-condensing humidity only.
+
 **If the panel goes outside, use The Sauna Place's [Outdoor Sauna Digital Controller Waterproof Enclosure Kit](https://www.saunaplace.com/products/outdoor-sauna-digital-controller-waterproof-enclosure-kit), $89.**
 It's made for Harvia Xenio panels: IP67 polycarbonate, 5.91" x 5.91" x 3.54", hinged and lockable, with 2 cable glands. Any box for the panel **must be plastic, not metal**: the Wi-Fi radio is in the panel, and a metal box blocks it.
 
@@ -143,6 +152,35 @@ Options found:
 | [Salus Saunas box set for the Harvia KIP](https://salussaunas.com/products/waterproof-boxes-for-main-modules-wifi-controllers) | $450 | A power unit box (16.2" x 12.2" x 7.1") plus a panel box. IP67, UV-stabilized polycarbonate, clear or opaque door. Purpose-made but pricey, and sized for the power unit only, not the LED power supply too. |
 
 Home Depot's search and product pages wouldn't load during this check, so no Home Depot prices here. Redwood Outdoors' "Weatherproof Box Set x Harvia KIP Wi-Fi" is no longer on their site.
+
+## Using the sauna: temperature guide
+
+**How hot it can get.** The Xenio panel sets 104-194°F (40-90°C). The sensor sits near the ceiling above the heater, the hottest spot in the room, so bench level runs cooler, likely by roughly 20-30°F (an estimate).
+
+- Harvia rates the KIP-45 for 100-210 cu ft rooms. The CL3G inside is roughly 100 cu ft (estimated from its outside size), but the glass front and the uninsulated solid-wood walls lose a lot of heat, which puts the sauna in the upper part of the heater's range.
+- Expect about 175-194°F at the sensor in mild weather. Cold, windy days will heat more slowly and may stop short of 194°F. That's an estimate: the first few sessions will tell.
+- **The heater shuts off after 1 hour.** The power unit manual says 1 hour is the maximum on-time for family saunas; longer settings are for commercial use only. Heat-up takes 30 minutes or more, so start it 30-45 minutes before going in, then restart it from the panel or the app if you want more time.
+
+**Practical temperature guide (as set on the panel):**
+
+| Set to | What it's like | Good for |
+|---|---|---|
+| 140-150°F | Warm and gentle, easy breathing | First few sessions, long relaxed sits, kids (with an adult) |
+| 155-170°F | A solid sweat in about 5 minutes, still comfortable | Where most regular users end up |
+| 170-185°F | Hot, classic Finnish range. Pouring water makes it intense. | Experienced users, short rounds |
+| 185-194°F | Very hot, short rounds only | People who like it hot |
+
+Dry air at 170°F feels nothing like water at 170°F: air carries heat poorly, and sweat cools you. Sitting lower or leaning back also makes it feel cooler.
+
+**A session:**
+
+- **Rounds:** 10-15 minutes in, then cool off (cold plunge, shower or sitting outside), rest a few minutes. Do 2-3 rounds.
+- **When to get out:** dizzy, sick to your stomach or your heart is pounding. Leaving early is normal and not a failure.
+- **Drink water** before and after. Skip alcohol before or during.
+- **Pouring water on the stones** (*löyly*) makes a burst of steam that feels much hotter right away. A moderate setting plus steam is often better than a higher setting.
+- **Start at 150°F** with 10-minute rounds, and go up 5-10°F at a time over a few weeks. Most people settle between 160 and 180°F.
+
+**Health:** Harvia's manual says not to stay in more than 30 minutes at a time. Talk to a doctor first about heart conditions, blood pressure issues or pregnancy, and the cold plunge adds its own strain on top of that.
 
 ## Manuals
 
