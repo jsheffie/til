@@ -56,13 +56,29 @@ The chapters flagged by the channel itself are marked "Important".
 
 ## Harvia KIP45W heater and Xenio CX170 control
 
-These videos do not use the exact 4.5kW model, but the KIP series and Xenio controller are the same.
-Have an electrician do the 240V hookup.
+No video uses the exact 4kW KIP45W, but the KIP heaters are built the same way at every size, and the Xenio CX170 control is shared across Harvia heaters.
+Have a licensed electrician do the 240V hookup. Follow Harvia's printed manual where it differs from a video, especially on clearances and wire sizes.
+Searched 2026-12-24.
+
+### Watch first
+
+| Step | Video | Channel | Length | Notes |
+|------|-------|---------|--------|-------|
+| Whole job | [Harvia KIP 8kW Wi-Fi Heater Installation Guide](https://www.youtube.com/watch?v=NRBCAjP0oic) | Redwood Outdoors | 9:11 | Closest match: a KIP Wi-Fi heater like yours, with the Xenio control. Electrical installation. The channel says it supplements Harvia's manual and doesn't replace it. |
+| Mount + stones | [Harvia Kip series sauna heater installation guide](https://www.youtube.com/watch?v=e_4jPk1-Bro) | The Sauna Place | 6:34 | Hanging the KIP on the wall, wiring it and filling it with stones. Most viewed (127K). Shows the KIP-60B/80B, which have built-in knobs instead of the Xenio, so skip their wiring. |
+| Sensor | [Harvia KIP Thermostat Sensor Installation](https://www.youtube.com/watch?v=tniPevjFrCM) | Sauna Lifestyle by SaunaSpa | 1:47 | Placing the temperature sensor, its metal cover and routing the capillary tube in an outdoor sauna. |
+| Wi-Fi kit | [Harvia Xenio WiFi sauna remote control kit unboxing](https://www.youtube.com/watch?v=YQUn-UYDOwM) | Harvia (official) | 0:53 | What's in the Wi-Fi kit. Harvia says it works with CX170 controls made in 2020 or later. |
+| App | [Harvia Wifi Controls - How to Set Up](https://www.youtube.com/watch?v=leFx1mWR3NU) | The Sauna Place | 3:59 | Pairing with the MyHarvia app. |
+
+### Extra detail
 
 | Video | Channel | Length | Notes |
 |-------|---------|--------|-------|
-| [Harvia Kip series sauna heater installation guide](https://www.youtube.com/watch?v=e_4jPk1-Bro) | The Sauna Place | 6:34 | Mounting the KIP heater and its clearances. |
-| [Harvia KIP 8kW Wi-Fi Heater Installation Guide](https://www.youtube.com/watch?v=NRBCAjP0oic) | Redwood Outdoors | 9:11 | The KIP with Wi-Fi Xenio, the closest match to this kit. |
-| [Harvia Xenio Control System Installation](https://www.youtube.com/watch?v=e3LOemiOS-U) | The Sauna Place | 4:07 | Mounting and wiring the Xenio control panel. |
+| [Electrical Requirements Of Electric Sauna Heaters](https://www.youtube.com/watch?v=bqoBVNNz12E) | The Sauna Heater | 11:25 | Breaker, wire and circuit basics, to watch before talking to the electrician. Same channel as the main CL3G build video. |
+| [Harvia 9kw Wall Heater with Xenio / Wifi control wire up](https://www.youtube.com/watch?v=PQP2lb5aQ_c) | Better Living Outdoors | 5:21 | Wiring a Harvia wall heater to a Xenio Wi-Fi control. |
+| [Installers guide to wiring in a Harvia Sauna Heater](https://www.youtube.com/watch?v=7QP0MOhMT9M) | Better Living Outdoors | 2:01 | Short wiring overview. |
 | [CX170 One Group](https://www.youtube.com/watch?v=X6rtyV0twT0) | Saunas By Design | 4:56 | The CX170 control specifically. |
-| [Harvia Wifi Controls - How to Set Up](https://www.youtube.com/watch?v=leFx1mWR3NU) | The Sauna Place | 3:59 | Pairing with the MyHarvia app. |
+| [Harvia Xenio Control System Installation](https://www.youtube.com/watch?v=e3LOemiOS-U) | The Sauna Place | 4:06 | Covers the Xenio CX30/CX45 power units (terminals A1, A2, N, L1, L2), sensor placement and control panel mounting. A different power unit from yours, so use it for the general idea only. |
+| [Harvia KIP Manual Control Heater Electrical Installation](https://www.youtube.com/watch?v=Qg63p0DcjUk) | Redwood Outdoors | 6:03 | The KIP version with built-in knobs, for comparison with the Wi-Fi version. |
+| [Harvia Xenio Error Codes E1, E2, E3 & E9 Explained](https://www.youtube.com/watch?v=Qe3V0i4Ffjw) | Sip Saunas | 2:32 | Handy once it's running. |
+| [Stacking sauna stones into a wall-mounted electric heater](https://www.youtube.com/watch?v=2WhNfiay36I) | Harvia (official) | 1:00 | How to load the stones into a wall heater like the KIP. |
