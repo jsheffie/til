@@ -6,6 +6,7 @@ Researched 2026-12-20. Notes for building the cube sauna and cold plunge bought 
 - [build-videos.md](./build-videos.md) - every video found, with lengths, and the chapter list of the main CL3G build video.
 - [Weatherproof boxes](#weatherproof-boxes-for-the-xenio-power-unit-and-control-panel) - what the Harvia electronics and the LED light power supply need outdoors.
 - [Temperature guide](#using-the-sauna-temperature-guide) - how hot it gets and what temperatures to use.
+- [Chiller setup](#cold-plunge-chiller-first-power-on-and-app-setup) - first power-on without hoses, and the Wi-Fi app.
 - [Manuals](#manuals) - where to download the vendor manuals. PDFs in this folder are git-ignored.
 
 ## The one thing to know: it's a SaunaLife CL3G
@@ -181,6 +182,42 @@ Dry air at 170°F feels nothing like water at 170°F: air carries heat poorly, a
 - **Start at 150°F** with 10-minute rounds, and go up 5-10°F at a time over a few weeks. Most people settle between 160 and 180°F.
 
 **Health:** Harvia's manual says not to stay in more than 30 minutes at a time. Talk to a doctor first about heart conditions, blood pressure issues or pregnancy, and the cold plunge adds its own strain on top of that.
+
+## Cold plunge chiller: first power-on and app setup
+
+From the Revive Core chiller manual (2025 edition, see [Manuals](#manuals)).
+
+**Testing it before the hoses are on.** You can plug it in and turn it on with no hoses or water, but only briefly. The manual's storage steps tell you to run it with the hoses off "until the FL message is displayed", so a short dry run is expected. FL means no water flow. Once FL shows, turn it off. This is enough to check the display, the buttons and the app. A real cooling test needs the hoses on and the tub filled.
+
+1. Make sure the outlet is grounded, and test the GFCI.
+2. Plug it in, flip the blue GFCI switch on the back up, then press and hold ON/OFF.
+3. An **A08** error is normal the first time, while the vacuum pump purges air. It takes 2-3 minutes.
+4. With no water connected, **FL** shows next. Turn it off.
+
+**Buttons:**
+
+- SET, then up/down, then SET again sets the target temperature.
+- Hold DOWN 10 seconds to switch between °F and °C.
+- Hold UP 15 seconds to switch between cold-only and dual-temp, on models that have both.
+- Hold UP and DOWN together 5 seconds to lock or unlock the panel.
+
+**App (Tuya Smart).** Pairing doesn't need water, so it can be done during the dry test.
+
+- Wi-Fi must be **2.4 GHz**, not 5 GHz. If the router uses one name for both bands, you may need a separate 2.4 GHz network while pairing.
+- Turn on Bluetooth and keep the phone near the chiller.
+- The app needs an account.
+- App settings:
+  - **Ozone Clean:** minutes of ozone every 30 minutes, default 1.
+  - **Deviation Top:** how far the temperature drifts before the compressor turns back on.
+  - **Force Start:** clears a false FL error when water is flowing.
+  - **Screensaver:** turns the screen off after 3 minutes.
+
+**Where it goes:**
+
+- Under cover, out of direct rain and snow.
+- At least 24" clear around the fan.
+- It runs in air temperatures from 20°F to 112°F.
+- With water inside, it can freeze at 32°F when it isn't running. In winter, either keep it running with the set temperature at 39°F or higher, or drain it.
 
 ## Manuals
 
