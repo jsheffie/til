@@ -6,6 +6,7 @@ Researched 2026-12-20. Notes for building the cube sauna and cold plunge bought 
 - [build-videos.md](./build-videos.md) - every video found, with lengths, and the chapter list of the main CL3G build video.
 - [Weatherproof boxes](#weatherproof-boxes-for-the-xenio-power-unit-and-control-panel) - what the Harvia electronics and the LED light power supply need outdoors.
 - [Temperature guide](#using-the-sauna-temperature-guide) - how hot it gets and what temperatures to use.
+- [Heater placement](#heater-placement-inside-the-sauna) - which wall the heater goes on, with clearances.
 - [Chiller setup](#cold-plunge-chiller-first-power-on-and-app-setup) - first power-on without hoses, and the Wi-Fi app.
 - [Manuals](#manuals) - where to download the vendor manuals. PDFs in this folder are git-ignored.
 
@@ -100,6 +101,60 @@ Notes:
 - **From the manual's tool list:** measuring tape, marker, circular saw, hammer, crescent wrench, utility knife, screwdriver, and an extra pair of hands.
 - **For the door:** 3 mm and 5 mm hex keys, to adjust the hinges.
 - **For later:** the manual recommends treating all the wood after assembly, and applying a wood preservative at least once a year.
+
+## Heater placement inside the sauna
+
+The CL3G manual never draws the heater. This placement comes from its floor plan (page 2) and its bench and vent pages (9-11). The bench layout leaves only one open spot, and the low air vent is next to it, which is where Harvia wants the fresh-air vent: under or beside the heater. Clearances are from Harvia's KIP manual (Table 1, Figures 1, 3 and 4) and the Xenio CX170 manual. "Right" means as you look in through the door.
+
+**The heater goes on the right side wall**, in the open floor area between the end of the upper bench and the glass front wall.
+
+Top view, door at the bottom:
+
+```
+                          BACK WALL
+     upper vent: high, left            lower vent: low, right (under bench)
+  ┌──────────────────────────────────────────────────────┐
+  │                                                      │
+  │     UPPER BENCH: full width, 20.5" deep, 35" high    │
+  │                                                      │
+  ├───────────┬────────────────────────┬─────────────────┤
+  │  side     │  footrest step         │      3"+ ↕      │
+  │  bench    │  17.8" high,           │         ┌──────┤
+  │  (upper   │  30.7" long            │         │HEATER│ <- right
+  │  level)   │                        │         │      │    side wall
+  │  11.8"    │                        │         └──────┤
+  │  wide     │                        │      3"+ ↕      │
+  └───────────┴──────────[ DOOR ]──────┴─────────────────┘
+                     FRONT GLASS WALL     |<-- 18.9" -->|
+```
+
+The right wall, seen from inside:
+
+```
+  back wall                                       front glass
+  │                        [S] sensor: on the wall above the   │
+  │                         ¦  heater's center line, about 4"  │
+  │                         ¦  below the ceiling               │
+  │ upper bench, 35" high   ¦                                  │
+  │═══════════════╗         ¦                                  │
+  │               ║  3"+ ┌──┴───────┐  3"+                     │
+  │               ║<---->│  heater  │<---->                    │
+  │               ║      └──────────┘                          │
+  │               ║            ↕ 7" to 12" off the floor       │
+  └───────────────╨────────────────────────────────────────────┘
+   |<-- 20.5" -->|<------------------- 23" ------------------->|
+```
+
+- **Spacing:** the gap between the bench edge and the glass is about 23". A KIP-45 is roughly 16" wide (measure yours). Centered, that leaves about 3.5" on each side, just over Harvia's 3" minimum for 4.5 kW. Measure the real gap after the benches go in.
+- **Height:** the bottom of the heater goes 7" to 12" above the floor. The walls curve into the floor and ceiling, so the back of the heater must sit fully on the flat part of the wall. Aim for the higher end if the curve is in the way.
+- **Sensor:** directly above the heater's center line, about 4" (100 mm) below the ceiling, or at the top of the flat part of the wall. At least 39" (1 m) from both vents, or it reads cold and the heater can overheat.
+- **Wall backing:** Harvia wants 2x4 backing behind the screws if the wall is thinner than 3/4".
+- **Signs:** the metal CAUTION sign goes on the wall directly above the heater. The WARNING sign goes on the outside of the door.
+- **Wiring:** if the electrician wires it later, bring the flex conduit into the room 4-6" off the floor and leave about 3 ft of slack.
+- **Power unit box:** on the outside of the right wall or the back wall, near the heater. The sensor lead is only about 13 ft.
+- **Control panel, if inside:** on the left side, under 39" off the floor, far from the heater.
+
+**The room is slightly smaller than Harvia's chart for a 4.5 kW heater.** From the page 2 dimensions, the inside is about 49.2" x 43.2" x 75.4": about 92 cu ft and 14.7 sq ft of floor (my calculation). Harvia's Table 1 lists the KIP-45 for 100-210 cu ft, at least 16 sq ft, and a ceiling of at least 75". This is probably fine: the glass front loses a lot of heat, which is a common reason to size the heater up, and Öli sold this pairing as a package. Still worth confirming with Öli or SaunaLife.
 
 ## Weatherproof boxes for the Xenio power unit and control panel
 
@@ -231,7 +286,7 @@ After a fresh clone, download them again: the chiller, Harvia and SaunaLife LED 
 | Harvia Xenio CX170-U1-15 power unit | "Instructions for Installation and Use of Control Unit", CX170-U1/U1-15/U3/U3-15, 07052020/Y05-0653 ([PDF](https://cdn.shopify.com/s/files/1/0720/7695/1854/files/XENIO_HARVIA_KIP..pdf)). Not in the photos of the box contents, so it may be inside the power unit's own box. Its Table 2b and Figure 6b are the wiring for the **-15** version, which is the one in the kit. | `harvia-xenio-cx170-power-unit-manual-y05-0653.pdf` |
 | Harvia Xenio WiFi CX004WIFI control panel | "Instructions for Installation and Use of Control Panel", 14122021/Y05-0954. **Exact match** for the printed copy ([PDF](https://cdn.shopify.com/s/files/1/0542/4037/9061/files/Harvia-CX004WIFI-IOM.pdf)). Its compatibility table lists the CX170-U1-15-XW. | `harvia-xenio-wifi-cx004wifi-manual-y05-0954.pdf` |
 | SaunaLife LED light system (White LED) | The printed "Sauna Led Light System Installation and Operation Manual", REV 3.0_12/2025, isn't online. The closest found is the older 2023 "G2/G4 Series LED Lightbar System" manual ([PDF](https://cdn.shopify.com/s/files/1/0230/2866/2350/files/SaunaLife-Sauna-G2-G4-Series-LED-Lightbar-System.pdf)). It's a light-bar version of the same RF driver and power supply setup, so use it for general reference only. | `saunalife-led-lightbar-manual-2023-older-edition.pdf` |
-| SaunaLife CL3G sauna | "Cube Luxury Series CL3G Outdoor Sauna" installation manual, Rev 2.0, 04/2025 ([PDF on manuals.plus](https://manuals.plus/m/32e7aee2f81b29ce7300e13d1870a582c0aedaaf710c214b41fe1dd5b172e5f4.pdf)). The printed copy ships with the kit. | `saunalife-cl3g-manual-rev2.0.pdf` (not downloaded yet: open the link in a browser and save it) |
+| SaunaLife CL3G sauna | "Cube Luxury Series CL3G Outdoor Sauna" installation manual, 04/2025 ([PDF on manuals.plus](https://manuals.plus/m/32e7aee2f81b29ce7300e13d1870a582c0aedaaf710c214b41fe1dd5b172e5f4.pdf)). The cover says Rev 1.0 and the drawings say Rev 2.0. The printed copy ships with the kit. | `SaunaLife-CL3G-Luxury-2-Person-Sauna.pdf` (saved from a browser) |
 
 ```sh
 cd oli-saunas
