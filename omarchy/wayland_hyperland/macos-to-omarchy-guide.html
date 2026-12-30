@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucy Omarchy Transition Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout idea: one reading column, wide tables scroll on their own, two live diagrams (key row, desktop grid). */
+  --bg: #f3f6f7;
+  --surface: #ffffff;
+  --ink: #16212a;
+  --muted: #586773;
+  --line: #d4dce2;
+  --accent: #05788f;
+  --accent-soft: #dcf0f3;
+  --key-face: #ffffff;
+  --key-edge: #b4c0ca;
+  --same-fg: #17694a;   --same-bg: #dff3e8;
+  --diff-fg: #7d5200;   --diff-bg: #fbeed0;
+  --moved-fg: #4a3f86;  --moved-bg: #e8e5f6;
+  --gone-fg: #93403a;   --gone-bg: #f8e3e0;
+  --hud: #141b22;
+  --hud-cell: #232d37;
+  --hud-ink: #dfe7ee;
+  --font-display: "Bricolage Grotesque", "IBM Plex Sans", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0f151a;
+    --surface: #172028;
+    --ink: #e5edf2;
+    --muted: #93a2ae;
+    --line: #2a3843;
+    --accent: #45c3d8;
+    --accent-soft: #11313a;
+    --key-face: #212c36;
+    --key-edge: #3d4d5a;
+    --same-fg: #7fdcae;   --same-bg: #12352a;
+    --diff-fg: #f0c869;   --diff-bg: #3a2d0e;
+    --moved-fg: #b9aef5;  --moved-bg: #262048;
+    --gone-fg: #f0a59d;   --gone-bg: #3c1d1a;
+    --hud: #0a0f13;
+    --hud-cell: #1c252e;
+    --hud-ink: #dfe7ee;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f151a;
+  --surface: #172028;
+  --ink: #e5edf2;
+  --muted: #93a2ae;
+  --line: #2a3843;
+  --accent: #45c3d8;
+  --accent-soft: #11313a;
+  --key-face: #212c36;
+  --key-edge: #3d4d5a;
+  --same-fg: #7fdcae;   --same-bg: #12352a;
+  --diff-fg: #f0c869;   --diff-bg: #3a2d0e;
+  --moved-fg: #b9aef5;  --moved-bg: #262048;
+  --gone-fg: #f0a59d;   --gone-bg: #3c1d1a;
+  --hud: #0a0f13;
+  --hud-cell: #1c252e;
+  --hud-ink: #dfe7ee;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.page { max-width: 900px; margin: 0 auto; padding: 40px 20px 96px; display: flex; flex-direction: column; gap: 56px; }
+section { display: flex; flex-direction: column; gap: 18px; scroll-margin-top: 16px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(2rem, 5vw, 2.9rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.65rem; font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 1.12rem; font-weight: 500; margin-top: 10px; }
+p, ul, ol { margin: 0; max-width: 68ch; }
+ul, ol { padding-left: 1.25em; display: flex; flex-direction: column; gap: 6px; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lede { font-size: 1.1rem; color: var(--muted); }
+.status { font-family: var(--font-mono); font-size: 0.8rem; color: var(--diff-fg); background: var(--diff-bg); padding: 6px 10px; border-radius: 6px; align-self: flex-start; }
+header { display: flex; flex-direction: column; gap: 14px; }
+nav { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.92rem; padding-top: 6px; border-top: 1px solid var(--line); }
+nav a { text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+
+kbd {
+  font-family: var(--font-mono); font-size: 0.8em; font-weight: 600;
+  background: var(--key-face); color: var(--ink);
+  border: 1px solid var(--key-edge); border-bottom-width: 2px; border-radius: 5px;
+  padding: 1px 6px; white-space: nowrap; display: inline-block; line-height: 1.5;
+}
+.keys { display: inline-flex; gap: 3px; flex-wrap: wrap; align-items: center; }
+code { font-family: var(--font-mono); font-size: 0.86em; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+
+.answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+.card .q { font-size: 0.86rem; color: var(--muted); }
+.card .a { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; color: var(--accent); }
+.card p { font-size: 0.95rem; }
+
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.k { white-space: nowrap; }
+td.k .keys { flex-wrap: nowrap; }
+.chip { font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; display: inline-block; }
+.chip.same { color: var(--same-fg); background: var(--same-bg); }
+.chip.diff { color: var(--diff-fg); background: var(--diff-bg); }
+.chip.moved { color: var(--moved-fg); background: var(--moved-bg); }
+.chip.gone { color: var(--gone-fg); background: var(--gone-bg); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.85rem; color: var(--muted); }
+.legend span { display: inline-flex; gap: 6px; align-items: center; }
+
+.note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 0.95rem; max-width: 72ch; }
+.warn { border-left-color: var(--diff-fg); background: var(--diff-bg); }
+
+/* Key row diagram */
+.rows { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.chords { display: flex; flex-wrap: wrap; gap: 8px; }
+.chords button, .pad button {
+  font: inherit; font-size: 0.88rem; cursor: pointer; color: var(--ink);
+  background: var(--bg); border: 1px solid var(--key-edge); border-radius: 999px; padding: 5px 13px;
+}
+.chords button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); font-weight: 600; }
+.krow { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: center; }
+.krow .label { font-size: 0.85rem; color: var(--muted); line-height: 1.3; }
+.krow .label strong { color: var(--ink); display: block; font-size: 0.95rem; }
+.kb { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 2.2fr; gap: 6px; min-width: 0; }
+.kb div {
+  font-family: var(--font-mono); font-size: 0.78rem; text-align: center; padding: 12px 2px;
+  background: var(--key-face); border: 1px solid var(--key-edge); border-bottom-width: 3px; border-radius: 7px;
+  overflow-wrap: anywhere; min-width: 0;
+}
+.kb div.on { background: var(--accent); border-color: var(--accent); color: var(--surface); font-weight: 600; }
+.kb div.space { color: var(--muted); }
+#chord-note { font-size: 0.92rem; color: var(--muted); min-height: 3em; }
+@media (max-width: 560px) { .krow { grid-template-columns: 1fr; gap: 4px; } }
+
+/* Desktop grid */
+.hud { background: var(--hud); color: var(--hud-ink); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.hud-scroll { overflow-x: auto; }
+.grid { display: grid; grid-template-columns: repeat(8, minmax(62px, 1fr)); gap: 0; min-width: 520px; border-radius: 8px; }
+.col { display: flex; flex-direction: column; gap: 6px; padding: 6px 4px; border-radius: 6px; }
+.col.active { background: var(--col); }
+.cell {
+  font-family: var(--font-mono); font-size: 0.8rem; height: 46px; border-radius: 5px; border: 2px solid transparent;
+  background: var(--hud-cell); color: var(--hud-ink); cursor: pointer; display: flex; align-items: flex-start; justify-content: flex-start; padding: 3px 6px;
+  border-top-color: var(--col);
+}
+.cell.cur { border-color: #5fb4ff; font-weight: 600; background: #2c3a48; }
+.hud-foot { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; font-size: 0.88rem; }
+.pad { display: flex; gap: 6px; flex-wrap: wrap; }
+.pad button { background: var(--hud-cell); color: var(--hud-ink); border-color: #3a4855; font-family: var(--font-mono); font-size: 0.78rem; border-radius: 6px; }
+#grid-status { font-family: var(--font-mono); font-size: 0.82rem; }
+
+.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+.options .card h3 { margin: 0; }
+.options .pick { border-color: var(--accent); border-width: 2px; }
+.tag { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); }
+.cost { font-size: 0.9rem; color: var(--muted); }
+
+.phases { list-style: none; padding: 0; gap: 12px; max-width: none; counter-reset: phase -1; }
+.phases li { counter-increment: phase; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px 14px 62px; position: relative; display: flex; flex-direction: column; gap: 6px; }
+.phases li::before {
+  content: counter(phase); position: absolute; left: 16px; top: 14px; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--accent); color: var(--surface); font-family: var(--font-mono); font-weight: 600; font-size: 0.9rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.phases h3 { margin: 0; }
+.phases .when { font-size: 0.8rem; color: var(--muted); font-family: var(--font-mono); }
+.phases .check { font-size: 0.9rem; color: var(--muted); }
+.phases .check strong { color: var(--same-fg); font-weight: 600; }
+
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+summary { cursor: pointer; padding: 12px 16px; font-weight: 600; }
+summary span { font-weight: 400; color: var(--muted); font-size: 0.9rem; }
+.codewrap { position: relative; border-top: 1px solid var(--line); }
+pre { margin: 0; padding: 16px; overflow-x: auto; font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.55; }
+.copy { position: absolute; top: 8px; right: 8px; font: inherit; font-size: 0.78rem; cursor: pointer; color: var(--ink); background: var(--bg); border: 1px solid var(--key-edge); border-radius: 6px; padding: 3px 10px; }
+.stack { display: flex; flex-direction: column; gap: 10px; }
+footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <span class="status">Plan and proposed keymap. Nothing on lucy has been changed yet.</span>
+  <h1>Moving your Mac hands to Omarchy on lucy</h1>
+  <p class="lede">Built from your skhd, BetterTouchTool, yabai, spacemap and ThockRef files on megan, checked against Omarchy 4.6.0 and Hyprland 0.57.2 as installed on lucy.</p>
+  <nav aria-label="Sections">
+    <a href="#answers">Short answers</a>
+    <a href="#thumb">The thumb key</a>
+    <a href="#keys">Your keys on lucy</a>
+    <a href="#grid">The desktop grid</a>
+    <a href="#layouts">Layouts</a>
+    <a href="#letgo">What to let go</a>
+    <a href="#plan">Rollout plan</a>
+    <a href="#config">Draft config</a>
+    <a href="#questions">Open questions</a>
+  </nav>
+</header>
+
+<section id="answers">
+  <h2>Short answers</h2>
+  <div class="answers">
+    <div class="card">
+      <span class="q">Can I get a spacemap-style grid of workspaces?</span>
+      <span class="a">Yes, 8 by 3, on the same keys.</span>
+      <p>Hyprland creates a workspace the first time you visit it, so 24 desktops need no setup step. <span class="keys"><kbd>Ctrl</kbd><kbd>arrows</kbd></span> grid navigation is about 40 lines of Lua in your own config.</p>
+      <p>Two catches, both covered below: Omarchy 4.6 gives each monitor ten workspaces and needs a one-line guard to leave the other fourteen alone, and the on-screen map has to be ported as an Omarchy shell plugin.</p>
+    </div>
+    <div class="card">
+      <span class="q">Can I keep my keys for Chrome, terminal and the rest?</span>
+      <span class="a">Yes, every one, same chords.</span>
+      <p><span class="keys"><kbd>Super</kbd><kbd>Ctrl</kbd><kbd>C</kbd></span> opens your personal Chrome profile, <kbd>X</kbd> huvrdata, <kbd>V</kbd> TT, <kbd>T</kbd> a terminal, <kbd>F</kbd> Files.</p>
+      <p>Six of those chords are taken by Omarchy defaults today. Your keys win and the six defaults move to free chords.</p>
+    </div>
+    <div class="card">
+      <span class="q">What makes the transition easy?</span>
+      <span class="a">One swap, three small files.</span>
+      <p>Swap left Alt and left Super so lucy's bottom row reads like a Mac. After that your chords are the same keys under the same fingers, and Omarchy's own defaults start to feel like Cmd shortcuts.</p>
+    </div>
+  </div>
+</section>
+
+<section id="thumb">
+  <h2>Decision one: which key sits under your thumb</h2>
+  <p>Muscle memory is positional. Your hands know "the two keys left of Cmd, plus an arrow", not the labels. On a Mac the key beside the space bar is Cmd. On lucy it is Alt, and Super sits one key further out. Pick a chord family to see what that does to your fingers.</p>
+
+  <div class="rows">
+    <div class="chords" role="group" aria-label="Chord family">
+      <button type="button" data-roles="ctrl,opt" aria-pressed="true">Snap a window</button>
+      <button type="button" data-roles="ctrl,cmd" aria-pressed="false">Launch an app</button>
+      <button type="button" data-roles="ctrl" aria-pressed="false">Switch desktop</button>
+      <button type="button" data-roles="cmd" aria-pressed="false">Copy and paste</button>
+    </div>
+    <div class="krow">
+      <div class="label"><strong>megan</strong>MacBook</div>
+      <div class="kb"><div data-role="fn">fn</div><div data-role="ctrl">&#8963; ctrl</div><div data-role="opt">&#8997; opt</div><div data-role="cmd">&#8984; cmd</div><div class="space">space</div></div>
+    </div>
+    <div class="krow">
+      <div class="label"><strong>lucy today</strong>Fn and Ctrl already swapped</div>
+      <div class="kb"><div data-role="fn">Fn</div><div data-role="ctrl">Ctrl</div><div data-role="cmd">Super</div><div data-role="opt">Alt</div><div class="space">space</div></div>
+    </div>
+    <div class="krow">
+      <div class="label"><strong>lucy proposed</strong>left Alt and Super swapped</div>
+      <div class="kb"><div data-role="fn">Fn</div><div data-role="ctrl">Ctrl</div><div data-role="opt">Alt</div><div data-role="cmd">Super</div><div class="space">space</div></div>
+    </div>
+    <p id="chord-note"></p>
+  </div>
+
+  <p><strong>Recommendation: make the swap.</strong> It is one xkb option in <code>~/.config/hypr/input.lua</code>, it applies to every keyboard plugged into lucy, and removing the line undoes it. With Super under your thumb:</p>
+  <ul>
+    <li>Cmd becomes Super, Opt becomes Alt, Ctrl stays Ctrl. Every chord you wrote in skhd and BetterTouchTool ports by label and lands under the same fingers.</li>
+    <li>Omarchy already maps <span class="keys"><kbd>Super</kbd><kbd>C</kbd></span>, <kbd>V</kbd>, <kbd>X</kbd> and <kbd>A</kbd> to copy, paste, cut and select all in every app, terminals included. <span class="keys"><kbd>Super</kbd><kbd>Q</kbd></span> closes a window and <span class="keys"><kbd>Super</kbd><kbd>Space</kbd></span> opens the menu. Those are your Cmd habits, already working.</li>
+    <li>Every Omarchy window command is on Super, so the whole window manager moves to your thumb, the way macOS drives everything from Cmd.</li>
+  </ul>
+  <p class="note">This assumes the Fn and Ctrl firmware swap from <code>jds_config_omarchy/fw16-keyboard</code> is applied on lucy. <code>make verify</code> there confirms it. The Alt and Super swap proposed here is done in xkb instead of firmware so it also covers an external keyboard.</p>
+</section>
+
+<section id="keys">
+  <h2>Your keys on lucy</h2>
+  <div class="legend">
+    <span><span class="chip same">Same</span> same chord, same result</span>
+    <span><span class="chip diff">Adapts</span> same chord, result depends on layout</span>
+    <span><span class="chip moved">Moved</span> new chord to learn</span>
+    <span><span class="chip gone">Let go</span> no equivalent</span>
+  </div>
+
+  <h3>Opening things (from skhd)</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>On megan</th><th>On lucy</th><th>Opens</th><th></th></tr></thead>
+      <tbody>
+        <tr><td class="k"><span class="keys"><kbd>&#8984;</kbd><kbd>&#8963;</kbd><kbd>C</kbd></span></td><td class="k"><span class="keys"><kbd>Super</kbd><kbd>Ctrl</kbd><kbd>C</kbd></span></td><td>Chrome, personal profile ("Jeff", <code>Default</code>), new window</td><td><span class="chip same">Same</span></td></tr>
+        <tr><td class="k"><span class="keys"><kbd>&#8984;</kbd><kbd>&#8963;</kbd><kbd>X</kbd></span></td><td class="k"><span class="keys"><kbd>Super</kbd><kbd>Ctrl</kbd><kbd>X</kbd></span></td><td>Chrome, huvrdata.com profile (<code>Profile 1</code>)</td><td><span class="chip same">Same</span></td></tr>
+        <tr><td class="k"><span class="keys"><kbd>&#8984;</kbd><kbd>&#8963;</kbd><kbd>V</kbd></span></td><td class="k"><span class="keys"><kbd>Super</kbd><kbd>Ctrl</kbd><kbd>V</kbd></span></td><td>Chrome, TT profile ("jeff tt", <code>Profile 2</code> on lucy)</td><td><span class="chip same">Same</span></td></tr>
+        <tr><td class="k"><span class="keys"><kbd>&#8984;</kbd><kbd>&#8963;</kbd><kbd>T</kbd></span></td><td class="k"><span class="keys"><kbd>Super</kbd><kbd>Ctrl</kbd><kbd>T</kbd></span></td><td>New Ghostty window. <span class="keys"><kbd>Super</kbd><kbd>Return</kbd></span> does the same and opens in the focused terminal's directory</td><td><span class="chip same">Same</span></td></tr>
+        <tr><td class="k"><span class="keys"><kbd>&#8984;</kbd><kbd>&#8963;</kbd><kbd>R</kbd></span></td><td class="k"><span class="keys"><kbd>Super</kbd><kbd>Ctrl</kbd><kbd>R</kbd></span></td><td>Two terminals side by side. On a tiling desktop they tile themselves, so the script that positioned them goes away</td><td><span class="chip same">Same</span></td></tr>
+        <tr><td class="k"><span class="keys"><kbd>&#8984;</kbd><kbd>&#8963;</kbd><kbd>Y</kbd></span></td><td class="k"><span class="keys"><kbd>Super</kbd><kbd>Ctrl</kbd><kbd>Y</kbd></span></td><td>Four terminals in a 2 by 2. Needs a short script that opens them in the right order</td><td><span class="chip same">Same</span></td></tr>
+        <tr><td class="k"><span class="keys"><kbd>&#8984;</kbd><kbd>&#8963;</kbd><kbd>F</kbd></span></td><td class="k"><span class="keys"><kbd>Super</kbd><kbd>Ctrl</kbd><kbd>F</kbd></span></td><td>Files (Folio, Omarchy's file manager)</td><td><span class="chip same">Same</span></td></tr>
+        <tr><td class="k"><span class="keys"><kbd>&#8984;</kbd><kbd>&#8963;</kbd><kbd>Z</kbd></span></td><td class="k">not bound</td><td>The megan:Lucy proxy profile. Lucy does not need a tunnel to itself</td><td><span class="chip gone">Let go</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Six Omarchy defaults sit on those chords today. They move to chords that are free in lucy's current list of 244 bindings:</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Omarchy action</th><th>Default</th><th>New home</th></tr></thead>
+      <tbody>
+        <tr><td>Capture menu</td><td class="k"><span class="keys"><kbd>Super</kbd><kbd>Ctrl</kbd><kbd>C</kbd></span></td><td class="k"><span class="keys"><kbd>Super</kbd><kbd>Alt</kbd><kbd>C</kbd></span> (<kbd>Print</kbd> still takes a screenshot)</td></tr>
+        <tr><td>Agents panel</td><td class="k"><span class="keys"><kbd>Super</kbd><kbd>Ctrl</kbd><kbd>X</kbd></span></td><td class="k"><span class="keys"><kbd>Super</kbd><kbd>Alt</kbd><kbd>X</kbd></span></td></tr>
+        <tr><td>Clipboard manager</td><td class="k"><span class="keys"><kbd>Super</kbd><kbd>Ctrl</kbd><kbd>V</kbd></span></td><td class="k"><span class="keys"><kbd>Super</kbd><kbd>Shift</kbd><kbd>V</kbd></span></td></tr>
+        <tr><td>Set reminder</td><td class="k"><span class="keys"><kbd>Super</kbd><kbd>Ctrl</kbd><kbd>R</kbd></span></td><td class="k"><span class="keys"><kbd>Super</kbd><kbd>Alt</kbd><kbd>R</kbd></span></td></tr>
+        <tr><td>Tiled full screen</td><td class="k"><span class="keys"><kbd>Super</kbd><kbd>Ctrl</kbd><kbd>F</kbd></span></td><td class="k"><span class="keys"><kbd>Super</kbd><kbd>Ctrl</kbd><kbd>M</kbd></span></td></tr>
+        <tr><td>Theme menu</td><td class="k"><span class="keys"><kbd>Super</kbd><kbd>Ctrl</kbd><kbd>T</kbd></span></td><td class="k">already also on <span class="keys"><kbd>Super</kbd><kbd>Shift</kbd><kbd>Ctrl</kbd><kbd>Space</kbd></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Placing windows (from BetterTouchTool)</h3>
+  <p>The same keys do the sensible thing in each layout. On a floating window they snap it to a half or quarter, as BetterTouchTool did. On a tiled window halves and quarters already exist, so the keys move the window in that direction instead.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>On megan</th><th>On lucy</th><th>Floating window</th><th>Tiled window</th><th></th></tr></thead>
+      <tbody>
+        <tr><td class="k"><span class="keys"><kbd>&#8963;</kbd><kbd>&#8997;</kbd><kbd>&#8592;</kbd><kbd>&#8594;</kbd></span></td><td class="k"><span class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>&#8592;</kbd><kbd>&#8594;</kbd></span></td><td>Left or right half</td><td>Swap with the window on that side</td><td><span class="chip diff">Adapts</span></td></tr>
+        <tr><td class="k"><span class="keys"><kbd>&#8963;</kbd><kbd>&#8997;</kbd><kbd>&#8593;</kbd><kbd>&#8595;</kbd></span></td><td class="k"><span class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>&#8593;</kbd><kbd>&#8595;</kbd></span></td><td>Top or bottom half</td><td>Swap with the window above or below</td><td><span class="chip diff">Adapts</span></td></tr>
+        <tr><td class="k"><span class="keys"><kbd>&#8963;</kbd><kbd>&#8997;</kbd><kbd>U</kbd><kbd>I</kbd><kbd>J</kbd><kbd>K</kbd></span></td><td class="k"><span class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>U</kbd><kbd>I</kbd><kbd>J</kbd><kbd>K</kbd></span></td><td>Quarter: top-left, top-right, bottom-left, bottom-right</td><td>Nothing. Four tiled windows are already quarters</td><td><span class="chip diff">Adapts</span></td></tr>
+        <tr><td class="k"><span class="keys"><kbd>&#8963;</kbd><kbd>&#8997;</kbd><kbd>Return</kbd></span></td><td class="k"><span class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Return</kbd></span></td><td colspan="2">Maximize below the bar. Press again to restore</td><td><span class="chip same">Same</span></td></tr>
+        <tr><td class="k"><span class="keys"><kbd>&#8963;</kbd><kbd>&#8997;</kbd><kbd>S</kbd></span></td><td class="k"><span class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>S</kbd></span></td><td colspan="2">Shrink the window a step</td><td><span class="chip same">Same</span></td></tr>
+        <tr><td class="k"><span class="keys"><kbd>&#8963;</kbd><kbd>&#8997;</kbd><kbd>R</kbd></span></td><td class="k">undecided</td><td colspan="2">Your notes describe this two ways: OBS recording size, and start a screen recording. See open questions</td><td><span class="chip moved">Decide</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Only <span class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Delete</kbd></span> and <span class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Tab</kbd></span> are bound on Ctrl+Alt today, so all of these are free. The pixel tables in your BetterTouchTool README are not needed: Hyprland reports the usable screen area below the bar, and the snap math is fractions of that on whichever display has focus.</p>
+
+  <h3>Moving between desktops (from yabai, skhd and spacemap)</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>On megan</th><th>On lucy</th><th>Result</th><th></th></tr></thead>
+      <tbody>
+        <tr><td class="k"><span class="keys"><kbd>&#8963;</kbd><kbd>&#8592;</kbd><kbd>&#8594;</kbd></span></td><td class="k"><span class="keys"><kbd>Ctrl</kbd><kbd>&#8592;</kbd><kbd>&#8594;</kbd></span></td><td>Next desktop in the row. Stops at the row end, as your skhd config does</td><td><span class="chip same">Same</span></td></tr>
+        <tr><td class="k"><span class="keys"><kbd>&#8963;</kbd><kbd>&#8593;</kbd><kbd>&#8595;</kbd></span></td><td class="k"><span class="keys"><kbd>Ctrl</kbd><kbd>&#8593;</kbd><kbd>&#8595;</kbd></span></td><td>Same column, row above or below</td><td><span class="chip same">Same</span></td></tr>
+        <tr><td class="k"><span class="keys"><kbd>&#8963;</kbd><kbd>1</kbd>..<kbd>8</kbd></span></td><td class="k"><span class="keys"><kbd>Ctrl</kbd><kbd>1</kbd>..<kbd>8</kbd></span></td><td>Jump to that column in row one</td><td><span class="chip same">Same</span></td></tr>
+        <tr><td class="k"><span class="keys"><kbd>&#8963;</kbd><kbd>&#8679;</kbd><kbd>S</kbd></span></td><td class="k"><span class="keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>S</kbd></span></td><td>Show or hide the map. Works once spacemap is ported (phase 5)</td><td><span class="chip same">Same</span></td></tr>
+        <tr><td class="k">not possible</td><td class="k"><span class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>arrows</kbd></span></td><td>Carry the focused window to the neighbouring desktop and follow it. Your snap chord plus Shift</td><td><span class="chip moved">New</span></td></tr>
+        <tr><td class="k">not possible</td><td class="k"><span class="keys"><kbd>Super</kbd><kbd>Shift</kbd><kbd>1</kbd>..<kbd>0</kbd></span></td><td>Omarchy default: send the focused window to desktop 1 to 10</td><td><span class="chip moved">New</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note warn"><strong>What these keys cost on Linux.</strong> <span class="keys"><kbd>Ctrl</kbd><kbd>&#8592;</kbd><kbd>&#8594;</kbd></span> is how Linux apps jump by word, and <span class="keys"><kbd>Ctrl</kbd><kbd>1</kbd>..<kbd>8</kbd></span> picks a tab in Chrome. Binding them in Hyprland takes them away from every app. You never had either habit on the Mac, where words were <kbd>&#8997;</kbd> plus arrows and tabs were <kbd>&#8984;</kbd> plus a number, so the loss is small. For tabs, Ghostty on lucy already uses <span class="keys"><kbd>Alt</kbd><kbd>1</kbd>..<kbd>8</kbd></span>. For words, phase 6 can make <span class="keys"><kbd>Alt</kbd><kbd>&#8592;</kbd><kbd>&#8594;</kbd></span> send the word jump, which is your Opt habit on the same key.</p>
+
+  <h3>Everyday Mac habits</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Habit</th><th>On lucy</th><th></th></tr></thead>
+      <tbody>
+        <tr><td class="k"><span class="keys"><kbd>&#8984;</kbd><kbd>C</kbd><kbd>V</kbd><kbd>X</kbd><kbd>A</kbd></span></td><td><span class="keys"><kbd>Super</kbd><kbd>C</kbd><kbd>V</kbd><kbd>X</kbd><kbd>A</kbd></span>. Omarchy sends the right copy and paste keys to each app, terminals included</td><td><span class="chip same">Same</span></td></tr>
+        <tr><td class="k"><span class="keys"><kbd>&#8984;</kbd><kbd>Space</kbd></span></td><td><span class="keys"><kbd>Super</kbd><kbd>Space</kbd></span> opens the Omarchy menu. <span class="keys"><kbd>Super</kbd><kbd>Alt</kbd><kbd>Space</kbd></span> opens the app grid</td><td><span class="chip same">Same</span></td></tr>
+        <tr><td class="k"><span class="keys"><kbd>&#8984;</kbd><kbd>Q</kbd></span></td><td><span class="keys"><kbd>Super</kbd><kbd>Q</kbd></span> closes the focused window</td><td><span class="chip same">Same</span></td></tr>
+        <tr><td class="k">herdr <span class="keys"><kbd>&#8963;</kbd><kbd>B</kbd></span>, vim motions, gh-dash, Claude Code</td><td>Unchanged. Terminal tools do not care which OS draws the window</td><td><span class="chip same">Same</span></td></tr>
+        <tr><td class="k"><span class="keys"><kbd>&#8984;</kbd><kbd>W</kbd></span></td><td><strong>Trap.</strong> <span class="keys"><kbd>Super</kbd><kbd>W</kbd></span> closes the whole window, every tab with it. Closing one tab is <span class="keys"><kbd>Ctrl</kbd><kbd>W</kbd></span></td><td><span class="chip moved">Moved</span></td></tr>
+        <tr><td class="k"><span class="keys"><kbd>&#8984;</kbd><kbd>Tab</kbd></span></td><td><strong>Trap.</strong> <span class="keys"><kbd>Super</kbd><kbd>Tab</kbd></span> goes to the next desktop. Cycling windows is <span class="keys"><kbd>Alt</kbd><kbd>Tab</kbd></span></td><td><span class="chip moved">Moved</span></td></tr>
+        <tr><td class="k"><span class="keys"><kbd>&#8984;</kbd><kbd>T</kbd><kbd>N</kbd><kbd>L</kbd><kbd>R</kbd><kbd>F</kbd><kbd>S</kbd><kbd>Z</kbd></span> inside apps</td><td><kbd>Ctrl</kbd> plus the same letter. Ghostty adds Shift: <span class="keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>T</kbd></span> for a tab</td><td><span class="chip moved">Moved</span></td></tr>
+        <tr><td class="k"><span class="keys"><kbd>&#8984;</kbd><kbd>1</kbd>..<kbd>8</kbd></span> tab by number</td><td><span class="keys"><kbd>Alt</kbd><kbd>1</kbd>..<kbd>8</kbd></span> in Ghostty. Confirm the same in Chrome on lucy</td><td><span class="chip moved">Moved</span></td></tr>
+        <tr><td class="k"><span class="keys"><kbd>&#8984;</kbd><kbd>+</kbd></span> <span class="keys"><kbd>&#8984;</kbd><kbd>-</kbd></span> font size</td><td><span class="keys"><kbd>Ctrl</kbd><kbd>+</kbd></span> and <span class="keys"><kbd>Ctrl</kbd><kbd>-</kbd></span></td><td><span class="chip moved">Moved</span></td></tr>
+        <tr><td class="k">Ghostty splits <span class="keys"><kbd>&#8984;</kbd><kbd>D</kbd></span></td><td>Open another terminal with <span class="keys"><kbd>Super</kbd><kbd>Return</kbd></span> and let Hyprland tile it, or keep using herdr panes</td><td><span class="chip moved">Moved</span></td></tr>
+        <tr><td class="k"><span class="keys"><kbd>&#8984;</kbd><kbd>&#8679;</kbd><kbd>4</kbd></span> screenshot</td><td><kbd>Print</kbd> for a region or window, <span class="keys"><kbd>Super</kbd><kbd>Ctrl</kbd><kbd>Print</kbd></span> to copy text out of a screenshot</td><td><span class="chip moved">Moved</span></td></tr>
+        <tr><td class="k"><span class="keys"><kbd>&#8963;</kbd><kbd>&#8984;</kbd><kbd>Q</kbd></span> lock</td><td><span class="keys"><kbd>Super</kbd><kbd>Ctrl</kbd><kbd>L</kbd></span></td><td><span class="chip moved">Moved</span></td></tr>
+        <tr><td class="k"><span class="keys"><kbd>&#8997;</kbd><kbd>&#8592;</kbd><kbd>&#8594;</kbd></span> word jump</td><td>Linux uses <span class="keys"><kbd>Ctrl</kbd><kbd>&#8592;</kbd><kbd>&#8594;</kbd></span>, which the desktop grid takes. Optional fix in phase 6</td><td><span class="chip moved">Phase 6</span></td></tr>
+        <tr><td class="k">Mission Control</td><td>No equivalent. The ported map replaces it</td><td><span class="chip gone">Let go</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Worth learning because the Mac never had it</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Keys</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td class="k"><span class="keys"><kbd>Super</kbd><kbd>L</kbd></span></td><td>Cycle this desktop's layout: tiling, floating, scrolling. <span class="keys"><kbd>Super</kbd><kbd>Alt</kbd><kbd>L</kbd></span> goes back</td></tr>
+        <tr><td class="k"><span class="keys"><kbd>Super</kbd><kbd>arrows</kbd></span></td><td>Move focus to the window in that direction</td></tr>
+        <tr><td class="k"><span class="keys"><kbd>Super</kbd><kbd>T</kbd></span></td><td>Float or tile just this window</td></tr>
+        <tr><td class="k"><span class="keys"><kbd>Super</kbd><kbd>F</kbd></span></td><td>Full screen</td></tr>
+        <tr><td class="k"><span class="keys"><kbd>Super</kbd><kbd>-</kbd></span> <span class="keys"><kbd>Super</kbd><kbd>=</kbd></span></td><td>Resize the focused tile. Add Shift for height</td></tr>
+        <tr><td class="k"><span class="keys"><kbd>Super</kbd><kbd>S</kbd></span></td><td>Scratchpad: a desktop that slides over whichever one you are on</td></tr>
+        <tr><td class="k"><span class="keys"><kbd>Super</kbd><kbd>O</kbd></span></td><td>Pop a window out so it floats above every desktop</td></tr>
+        <tr><td class="k"><span class="keys"><kbd>Super</kbd><kbd>K</kbd></span></td><td>Searchable list of every binding, your own included</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="grid">
+  <h2>The desktop grid</h2>
+  <p>Hyprland numbers workspaces and makes them when visited. An 8 by 3 grid is arithmetic on that number: left and right are plus or minus one inside a row, up and down are plus or minus eight. Try it. Click a cell, press the buttons, or focus the map and use your arrow keys.</p>
+
+  <div class="hud">
+    <div class="hud-scroll">
+      <div class="grid" id="grid" tabindex="0" role="application" aria-label="Desktop grid demo. Use arrow keys to move."></div>
+    </div>
+    <div class="hud-foot">
+      <span id="grid-status" aria-live="polite"></span>
+      <div class="pad">
+        <button type="button" data-dx="-1" data-dy="0">Ctrl &#8592;</button>
+        <button type="button" data-dx="1" data-dy="0">Ctrl &#8594;</button>
+        <button type="button" data-dx="0" data-dy="-1">Ctrl &#8593;</button>
+        <button type="button" data-dx="0" data-dy="1">Ctrl &#8595;</button>
+      </div>
+    </div>
+  </div>
+  <p>The column colors are the <code>SPACE_COLORS</code> from your spacemap config.</p>
+
+  <h3>The catch in Omarchy 4.6</h3>
+  <p>Since 4.6, every monitor owns a block of ten workspaces: the laptop panel has 1 to 10, the next monitor 11 to 20. Each time the Hyprland config reloads, Omarchy looks for workspaces on a monitor that fall outside its block and renumbers them into a free slot inside it. A window you left on desktop 15 would turn up on desktop 4 after the next theme change. Omarchy has no setting to turn this off, so the grid switches off that one renumbering pass from your own config. That is the one-line guard.</p>
+  <p>Per-desktop layouts are unaffected. <span class="keys"><kbd>Super</kbd><kbd>L</kbd></span> stores the layout under the workspace number, and that works for all 24.</p>
+
+  <h3>Three ways to build it</h3>
+  <div class="options">
+    <div class="card pick">
+      <span class="tag">Recommended</span>
+      <h3>Full 8 by 3</h3>
+      <p>Workspaces 1 to 24, your exact Mac keys, plus the guard.</p>
+      <p class="cost"><strong>Costs.</strong> The guard leans on how Omarchy's code is arranged, so re-check it after each <code>omarchy update</code> (a ten-second test, in the plan). The stock bar widget shows desktops 11 to 24 as a second run of 1 to 10 until the map is ported. A second monitor needs a decision first.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Stock-safe</span>
+      <h3>5 by 2 inside the ten</h3>
+      <p>Same arrow keys, grid arithmetic on Omarchy's own ten. No guard, the bar is correct, a second monitor gets its own grid.</p>
+      <p class="cost"><strong>Costs.</strong> Ten desktops instead of 24. With tiling each desktop holds more than a floating Mac desktop did, so this may be enough.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Most native</span>
+      <h3>8 columns, scrolling rows</h3>
+      <p>Eight workspaces. Each uses the scrolling layout, where windows sit in an endless strip, as the depth your three rows gave you.</p>
+      <p class="cost"><strong>Costs.</strong> A different mental model. Up and down stop meaning anything.</p>
+    </div>
+  </div>
+  <p>Ruled out: named workspaces (Omarchy ignores them, but so do the bar and <span class="keys"><kbd>Super</kbd><kbd>L</kbd></span>), and Hyprland plugins such as hyprexpo (they must be rebuilt for each Hyprland release, which breaks on updates).</p>
+
+  <h3>Porting the map</h3>
+  <p>The spacemap overlay becomes an Omarchy shell plugin, the route you already took with omarchy-thockref. Quickshell exposes Hyprland's workspaces and window geometry directly, so the plugin draws the same picture: 8 by 3 cells, window rectangles, the focused column lit in its color. It can read the same <code>~/.config/spacemap/config</code> keys (<code>GRID_COLS</code>, <code>GRID_ROWS</code>, <code>SPACE_COLORS</code>, <code>COLUMN_NAMES</code>, <code>AUTO_SHOW_DURATION</code>), flash on a desktop switch, and take the place of the stock workspace numbers in the bar.</p>
+</section>
+
+<section id="layouts">
+  <h2>Layouts: when your snap keys matter</h2>
+  <p>On megan yabai ran in float mode, so every window was placed by hand and BetterTouchTool did the placing. On lucy the layout is a per-desktop choice, remembered across restarts.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Layout</th><th>Bar mark</th><th>Behaves like</th><th>Use it for</th></tr></thead>
+      <tbody>
+        <tr><td>Tiling</td><td>square</td><td>Windows split the screen and never overlap. Two windows are halves, four are quarters, with no keys pressed</td><td>Terminals, editor plus browser, most work</td></tr>
+        <tr><td>Floating</td><td>triangle</td><td>macOS. Title bars, a dock, overlap, <span class="keys"><kbd>Super</kbd><kbd>M</kbd></span> to minimize. Your Ctrl+Alt snap keys work as they did</td><td>Meetings, design tools, anything with many small windows</td></tr>
+        <tr><td>Scrolling</td><td>circle</td><td>Windows in a strip wider than the screen. Focus scrolls it sideways</td><td>Many terminals or logs side by side</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Recommendation: leave tiling as the default</strong> and press <span class="keys"><kbd>Super</kbd><kbd>L</kbd></span> once on any desktop where you want the Mac feel. If the first days are rough, <code>omarchy hyprland workspace layout default floating</code> makes every empty desktop start floating, and you convert desktops to tiling one at a time.</p>
+</section>
+
+<section id="letgo">
+  <h2>What to let go</h2>
+  <ul>
+    <li><strong>Cmd as the key for everything inside apps.</strong> Copy, paste, cut, select all, close and the menu stay on your thumb. New tab, find, save and undo move to Ctrl. This is the real cost of the move.</li>
+    <li><strong>A wallpaper color per column.</strong> Hyprland sets backgrounds per monitor. The same cue can come from the map's column band, or from tinting the window border by column.</li>
+    <li><strong>Geometry tables and per-display presets.</strong> BetterTouchTool needed pixel offsets for the laptop and the ultrawide. Hyprland knows the usable area of each display.</li>
+    <li><strong>The setup chores.</strong> Creating 24 spaces by hand, turning off "rearrange Spaces", Accessibility grants, scripting additions. None of it exists here.</li>
+    <li><strong>Mission Control.</strong></li>
+  </ul>
+</section>
+
+<section id="plan">
+  <h2>Rollout plan</h2>
+  <p>One layer at a time, each with a check, so a problem points at the step that caused it. Hyprland reloads its config on save, and <code>hyprctl configerrors</code> prints anything it rejected.</p>
+  <ol class="phases">
+    <li>
+      <h3>Safety net</h3>
+      <span class="when">5 minutes, before anything else</span>
+      <p>Put <code>~/.config/hypr/</code> under <code>jds_config_omarchy/hypr</code> next to the <code>autostart.lua</code> that is already there, so every change is a commit. The way back is always available: remove your lines, or <code>omarchy refresh hyprland</code> for a full reset.</p>
+    </li>
+    <li>
+      <h3>Thumb key and launchers</h3>
+      <span class="when">Day 1</span>
+      <p>Add the Alt and Super swap to <code>input.lua</code>. Add the launchers and the six relocations to <code>bindings.lua</code>.</p>
+      <p class="check"><strong>Check:</strong> the key beside the space bar plus Return opens a terminal. Each launcher opens the right Chrome profile. <span class="keys"><kbd>Super</kbd><kbd>K</kbd></span> lists your new bindings.</p>
+    </li>
+    <li>
+      <h3>Snap keys</h3>
+      <span class="when">Day 1 or 2</span>
+      <p>Add <code>snap.lua</code>. The gap and title bar offsets will want a tuning pass on the real screen.</p>
+      <p class="check"><strong>Check:</strong> on a floating desktop the halves and quarters meet without overlap and stay below the bar. On a tiling desktop the arrows swap windows.</p>
+    </li>
+    <li>
+      <h3>The grid</h3>
+      <span class="when">Day 2 or 3, after the grid decision</span>
+      <p>Add <code>grid.lua</code> with the guard.</p>
+      <p class="check"><strong>Check:</strong> walk the edges with Ctrl plus arrows. Then leave a window on desktop 12, run <code>hyprctl reload</code>, and confirm it is still on 12. Add that last test to your update log for after every <code>omarchy update</code>.</p>
+    </li>
+    <li>
+      <h3>Cheat sheets</h3>
+      <span class="when">Same week</span>
+      <p>Install omarchy-thockref on lucy (neither the plugin nor <code>~/.config/thockref</code> is there yet), seed your existing libraries, and add a lucy library with the tables above. A starter is in the draft config.</p>
+    </li>
+    <li>
+      <h3>Port the map</h3>
+      <span class="when">A weekend project</span>
+      <p>Build omarchy-spacemap as a shell plugin and bind <span class="keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>S</kbd></span> to it. Until then the bar shows where you are.</p>
+    </li>
+    <li>
+      <h3>Optional: pass a few Mac keys through to apps</h3>
+      <span class="when">After a week of real use</span>
+      <p>Omarchy's universal copy works by catching <span class="keys"><kbd>Super</kbd><kbd>C</kbd></span> and sending the app its own copy key. The same trick can make <span class="keys"><kbd>Alt</kbd><kbd>&#8592;</kbd><kbd>&#8594;</kbd></span> jump by word and <span class="keys"><kbd>Super</kbd><kbd>W</kbd></span> close a tab. Add only the ones you still miss after a week. Each one is another place where lucy differs from the Omarchy manual.</p>
+    </li>
+  </ol>
+</section>
+
+<section id="config">
+  <h2>Draft config</h2>
+  <p class="note warn">Drafts for review. Every Hyprland and Omarchy call used here appears in Omarchy 4.6's own config on lucy, but none of this has run on lucy yet. The checks in the plan are what prove it.</p>
+  <div class="stack">
+    <details>
+      <summary>input.lua <span>the thumb key</span></summary>
+      <div class="codewrap"><button type="button" class="copy">Copy</button><pre>-- Swap left Alt and left Super so the bottom row reads Fn, Ctrl, Alt, Super,
+-- the same order as a Mac's fn, control, option, command.
+-- This setting replaces Omarchy's default list, so its own option stays in it.
+hl.config({
+  input = {
+    kb_options = "omarchy:shift_caps_compose,altwin:swap_lalt_lwin",
+  },
+})</pre></div>
+    </details>
+
+    <details>
+      <summary>bindings.lua <span>launchers and the six relocations</span></summary>
+      <div class="codewrap"><button type="button" class="copy">Copy</button><pre>-- App launchers carried over from skhd (Cmd + Ctrl + letter on the Mac).
+local chrome = "google-chrome-stable --new-window --profile-directory="
+
+o.rebind("SUPER + CTRL + C", "Chrome: personal", { launch = chrome .. '"Default"' })
+o.rebind("SUPER + CTRL + X", "Chrome: huvrdata", { launch = chrome .. '"Profile 1"' })
+o.rebind("SUPER + CTRL + V", "Chrome: TT",       { launch = chrome .. '"Profile 2"' })
+o.rebind("SUPER + CTRL + T", "Terminal",         o.launch_terminal())
+o.rebind("SUPER + CTRL + F", "Files",            { omarchy = "files" })
+o.rebind("SUPER + CTRL + R", "Two terminals",    "omarchy-launch-terminal & omarchy-launch-terminal")
+-- SUPER + CTRL + Y (four terminals, 2 by 2) needs a short script: open two,
+-- focus the left one, open a third, focus the right one, open the fourth.
+
+-- New homes for the Omarchy defaults those chords replaced.
+o.bind("SUPER + ALT + C",   "Capture menu",      { menu = "capture" })
+o.bind("SUPER + ALT + X",   "Agents",            { panel = "omarchy.agents" })
+o.bind("SUPER + SHIFT + V", "Clipboard manager", { panel = "omarchy.clipboard" })
+o.bind("SUPER + ALT + R",   "Set reminder",      { menu = "reminder-set" })
+o.bind("SUPER + CTRL + M",  "Tiled full screen", "omarchy-hyprland-window-tiled-fullscreen-toggle")</pre></div>
+    </details>
+
+    <details>
+      <summary>snap.lua <span>Ctrl + Alt window placement</span></summary>
+      <div class="codewrap"><button type="button" class="copy">Copy</button><pre>-- Ctrl + Alt snap keys carried over from BetterTouchTool.
+-- A floating window is placed in a half or quarter of the screen.
+-- A tiled window is swapped in that direction instead.
+-- Load with require("hypr.snap") in ~/.config/hypr/hyprland.lua.
+
+local GAP = 10       -- space left around a snapped window
+local TITLEBAR = 30  -- Omarchy draws this above a floating window
+
+-- The part of the focused monitor below the bar, in layout coordinates.
+local function usable()
+  local m = hl.get_active_monitor()
+  local r = m.reserved or {}
+  local w = math.floor(m.width / m.scale) - (r.left or 0) - (r.right or 0)
+  local h = math.floor(m.height / m.scale) - (r.top or 0) - (r.bottom or 0)
+  return (m.x or 0) + (r.left or 0), (m.y or 0) + (r.top or 0), w, h
+end
+
+-- fx, fy, fw, fh are fractions of the usable screen: 0, 0, 0.5, 1 is the left half.
+local function snap(fx, fy, fw, fh, direction)
+  return function()
+    local win = hl.get_active_window()
+    if not win then return end
+
+    if not win.floating then
+      if direction then
+        hl.dispatch(hl.dsp.window.swap({ direction = direction }))
+      end
+      return
+    end
+
+    local x, y, w, h = usable()
+    hl.dispatch(hl.dsp.window.resize({
+      x = math.floor(w * fw) - GAP * 2,
+      y = math.floor(h * fh) - GAP * 2 - TITLEBAR,
+      relative = false,
+      window = win,
+    }))
+    hl.dispatch(hl.dsp.window.move({
+      x = x + math.floor(w * fx) + GAP,
+      y = y + math.floor(h * fy) + GAP + TITLEBAR,
+      relative = false,
+      window = win,
+    }))
+  end
+end
+
+o.bind("CTRL + ALT + LEFT",  "Snap left half",    snap(0,   0,   0.5, 1,   "l"))
+o.bind("CTRL + ALT + RIGHT", "Snap right half",   snap(0.5, 0,   0.5, 1,   "r"))
+o.bind("CTRL + ALT + UP",    "Snap top half",     snap(0,   0,   1,   0.5, "u"))
+o.bind("CTRL + ALT + DOWN",  "Snap bottom half",  snap(0,   0.5, 1,   0.5, "d"))
+o.bind("CTRL + ALT + U",     "Snap top-left",     snap(0,   0,   0.5, 0.5))
+o.bind("CTRL + ALT + I",     "Snap top-right",    snap(0.5, 0,   0.5, 0.5))
+o.bind("CTRL + ALT + J",     "Snap bottom-left",  snap(0,   0.5, 0.5, 0.5))
+o.bind("CTRL + ALT + K",     "Snap bottom-right", snap(0.5, 0.5, 0.5, 0.5))
+o.bind("CTRL + ALT + RETURN", "Maximize", hl.dsp.window.fullscreen({ mode = "maximized" }))
+o.bind("CTRL + ALT + S", "Shrink window", hl.dsp.window.resize({ x = -80, y = -50, relative = true }))</pre></div>
+    </details>
+
+    <details>
+      <summary>grid.lua <span>the 8 by 3 desktop grid</span></summary>
+      <div class="codewrap"><button type="button" class="copy">Copy</button><pre>-- 8 by 3 desktop grid on workspaces 1-24, carried over from yabai and skhd.
+-- Row 1 is 1-8, row 2 is 9-16, row 3 is 17-24.
+-- Load with require("hypr.grid") in ~/.config/hypr/hyprland.lua.
+
+local COLS, ROWS = 8, 3
+
+-- The guard. Omarchy 4.6 gives each monitor workspaces 1-10 and, on every
+-- config reload, renumbers any other workspace on that monitor into a free
+-- slot of the ten. The grid needs numbers that stay put, so that pass is
+-- switched off. Re-check after each omarchy update: leave a window on
+-- desktop 12, run hyprctl reload, and it should still be on 12.
+o.workspaces.reconcile = function() end
+
+local function current()
+  local ws = hl.get_active_workspace()
+  local id = ws and ws.id or 0
+  if id &lt; 1 or id &gt; COLS * ROWS then return nil end
+  return (id - 1) % COLS, (id - 1) // COLS
+end
+
+-- The desktop dx columns and dy rows away, or nil at the edge of the grid.
+local function neighbour(dx, dy)
+  local col, row = current()
+  if not col then return nil end
+  col, row = col + dx, row + dy
+  if col &lt; 0 or col &gt;= COLS or row &lt; 0 or row &gt;= ROWS then return nil end
+  return tostring(row * COLS + col + 1)
+end
+
+local function go(dx, dy)
+  return function()
+    local id = neighbour(dx, dy)
+    if id then hl.dispatch(hl.dsp.focus({ workspace = id })) end
+  end
+end
+
+local function carry(dx, dy)
+  return function()
+    local id = neighbour(dx, dy)
+    if id then hl.dispatch(hl.dsp.window.move({ workspace = id, follow = true })) end
+  end
+end
+
+o.bind("CTRL + LEFT",  "Desktop left",  go(-1, 0))
+o.bind("CTRL + RIGHT", "Desktop right", go(1, 0))
+o.bind("CTRL + UP",    "Desktop up",    go(0, -1))
+o.bind("CTRL + DOWN",  "Desktop down",  go(0, 1))
+
+o.bind("CTRL + ALT + SHIFT + LEFT",  "Carry window to desktop left",  carry(-1, 0))
+o.bind("CTRL + ALT + SHIFT + RIGHT", "Carry window to desktop right", carry(1, 0))
+o.bind("CTRL + ALT + SHIFT + UP",    "Carry window to desktop above", carry(0, -1))
+o.bind("CTRL + ALT + SHIFT + DOWN",  "Carry window to desktop below", carry(0, 1))
+
+-- Ctrl + 1..8 jump to that column in row one. code:10 is the 1 key.
+for n = 1, COLS do
+  o.bind("CTRL + code:" .. (n + 9), "Desktop " .. n, hl.dsp.focus({ workspace = tostring(n) }))
+end</pre></div>
+    </details>
+
+    <details>
+      <summary>lucy.md <span>starter ThockRef library</span></summary>
+      <div class="codewrap"><button type="button" class="copy">Copy</button><pre># Lucy (Omarchy) Keyboard Shortcuts
+
+```laptop-layout
+    .-------------.
+    | Shift       |
+    |------.------'---.-------.--------------.
+    | Ctrl | Alt      | Super | Space Bar    |
+    '------'----------'-------'--------------'
+8 by 3 desktop grid
+Row 1: D1  D2  D3  D4  D5  D6  D7  D8   (Ctrl 1-8)
+Row 2: D9  D10 D11 D12 D13 D14 D15 D16
+Row 3: D17 D18 D19 D20 D21 D22 D23 D24
+```
+
+## Open Things
+
+| Key Seq | Result |
+|---------|--------|
+| `Super` `Ctrl` `C` | Chrome, personal |
+| `Super` `Ctrl` `X` | Chrome, huvrdata |
+| `Super` `Ctrl` `V` | Chrome, TT |
+| `Super` `Ctrl` `T` | Terminal |
+| `Super` `Ctrl` `R` | Two terminals |
+| `Super` `Ctrl` `F` | Files |
+| `Super` `Space` | Omarchy menu |
+
+## Desktops
+
+| Key Seq | Result |
+|---------|--------|
+| `Ctrl` `←` / `→` | Desktop left / right in the row |
+| `Ctrl` `↑` / `↓` | Row up / down |
+| `Ctrl` `1`..`8` | Jump to column in row one |
+| `Ctrl` `Alt` `Shift` arrows | Carry window to the next desktop |
+| `Ctrl` `Shift` `S` | Show / hide the map |
+| `Super` `L` | Cycle layout: tiling, floating, scrolling |
+
+## Windows
+
+| Key Seq | Result |
+|---------|--------|
+| `Ctrl` `Alt` arrows | Floating: snap to half. Tiled: swap that way |
+| `Ctrl` `Alt` `U` `I` `J` `K` | Floating: snap to quarter |
+| `Ctrl` `Alt` `Return` | Maximize |
+| `Super` arrows | Focus window in that direction |
+| `Super` `T` | Float or tile this window |
+| `Super` `F` | Full screen |
+| `Super` `Q` | Close window |
+
+## Moved From The Mac
+
+| Key Seq | Result |
+|---------|--------|
+| `Ctrl` `W` | Close tab (Super W closes the whole window) |
+| `Alt` `Tab` | Cycle windows (Super Tab is next desktop) |
+| `Ctrl` `T` | New tab |
+| `Alt` `1`..`8` | Tab by number |
+| `Print` | Screenshot |
+| `Super` `Ctrl` `L` | Lock |
+| `Super` `Alt` `C` | Capture menu |
+| `Super` `Shift` `V` | Clipboard manager |
+| `Super` `K` | Search every keybinding |</pre></div>
+    </details>
+  </div>
+</section>
+
+<section id="questions">
+  <h2>Open questions</h2>
+  <p>Each has a default the plan assumes. Tell me where you disagree.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Question</th><th>Assumed</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td>Swap left Alt and left Super?</td><td>Yes</td><td>Without it everything still works by label, but snap becomes a stretch across two keys and Cmd habits land on Alt</td></tr>
+        <tr><td>All 24 desktops, or Omarchy's ten?</td><td>All 24</td><td>24 needs the guard and the map port. Ten needs neither</td></tr>
+        <tr><td>Will lucy drive an external monitor?</td><td>Laptop panel only</td><td>Since the 4.6 update lucy has only seen its own panel. A second display would claim workspaces 11 to 20, which are rows two and three of the grid, so the grid has to decide which display it lives on</td></tr>
+        <tr><td>What should <span class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>R</kbd></span> do?</td><td>Leave unbound</td><td>ThockRef says "OBS recording size", the BetterTouchTool README says "screen recording". Omarchy records with <span class="keys"><kbd>Alt</kbd><kbd>Print</kbd></span> and you have pr-record</td></tr>
+        <tr><td>Start desktops tiled or floating?</td><td>Tiled</td><td>Floating is the gentler start. Tiled is where you said you want to end up</td></tr>
+        <tr><td>Should <span class="keys"><kbd>Super</kbd><kbd>Ctrl</kbd><kbd>C</kbd></span> open a page?</td><td>Plain new window</td><td>On megan it opened the dailygrind page on localhost:3001. If that app runs on lucy the URL goes on the end of the command</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  Sources read: megan <code>jds_config/skhd</code>, <code>BetterTouchTool</code>, <code>spacemap</code>, <code>~/.yabairc</code>, <code>ThockRef/example_keyboard_shortcuts</code>. Lucy <code>/usr/share/omarchy/default/hypr</code> (4.6.0-1), <code>~/.config/hypr</code>, and the live binding list.
+</footer>
+
+</div>
+<script>
+(function () {
+  // Key row: light the keys a chord family uses on each keyboard.
+  var notes = {
+    "ctrl,opt": "Mac: two neighbouring keys. Lucy today: Ctrl and Alt are split by Super, so the same chord is a stretch. With the swap they are neighbours again.",
+    "ctrl,cmd": "Mac: Ctrl plus the thumb key, skipping one. Lucy today: Super and Ctrl are neighbours, so the shape changes. With the swap it is the Mac shape.",
+    "ctrl": "Ctrl is in the same place on all three. Desktop switching needs no relearning either way.",
+    "cmd": "Mac: thumb beside the space bar. Lucy today: Super is one key further out and your thumb lands on Alt. With the swap your thumb lands on Super."
+  };
+  var buttons = document.querySelectorAll(".chords button");
+  var keys = document.querySelectorAll(".kb div[data-role]");
+  var note = document.getElementById("chord-note");
+  function show(roles) {
+    var set = roles.split(",");
+    keys.forEach(function (k) { k.classList.toggle("on", set.indexOf(k.dataset.role) !== -1); });
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.roles === roles ? "true" : "false"); });
+    note.textContent = notes[roles] || "";
+  }
+  buttons.forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.roles); }); });
+  show("ctrl,opt");
+
+  // Desktop grid: the same arithmetic as grid.lua.
+  var COLS = 8, ROWS = 3, cur = 12;
+  var colors = ["#54478C", "#2C699A", "#048BA8", "#0DB39E", "#16DB93", "#83E377", "#F1C453", "#F29E4C"];
+  var grid = document.getElementById("grid");
+  var status = document.getElementById("grid-status");
+  var cells = [];
+  var cols = [];
+  for (var c = 0; c < COLS; c++) {
+    var col = document.createElement("div");
+    col.className = "col";
+    col.style.setProperty("--col", colors[c]);
+    for (var r = 0; r < ROWS; r++) {
+      var id = r * COLS + c + 1;
+      var cell = document.createElement("div");
+      cell.className = "cell";
+      cell.textContent = id;
+      cell.dataset.id = id;
+      cell.addEventListener("click", (function (n) { return function () { cur = n; render(); }; })(id));
+      col.appendChild(cell);
+      cells[id] = cell;
+    }
+    grid.appendChild(col);
+    cols.push(col);
+  }
+  function render(blocked) {
+    var colIdx = (cur - 1) % COLS, rowIdx = Math.floor((cur - 1) / COLS);
+    for (var i = 1; i <= COLS * ROWS; i++) cells[i].classList.toggle("cur", i === cur);
+    cols.forEach(function (el, i) { el.classList.toggle("active", i === colIdx); });
+    status.textContent = "Desktop " + cur + "  row " + (rowIdx + 1) + ", column " + (colIdx + 1) + (blocked ? "  (edge of the grid, stays put)" : "");
+  }
+  function move(dx, dy) {
+    var colIdx = (cur - 1) % COLS + dx, rowIdx = Math.floor((cur - 1) / COLS) + dy;
+    if (colIdx < 0 || colIdx >= COLS || rowIdx < 0 || rowIdx >= ROWS) { render(true); return; }
+    cur = rowIdx * COLS + colIdx + 1;
+    render();
+  }
+  document.querySelectorAll(".pad button").forEach(function (b) {
+    b.addEventListener("click", function () { move(parseInt(b.dataset.dx, 10), parseInt(b.dataset.dy, 10)); });
+  });
+  grid.addEventListener("keydown", function (e) {
+    var d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (d) { e.preventDefault(); move(d[0], d[1]); }
+  });
+  render();
+
+  // Copy buttons on the draft config.
+  document.querySelectorAll(".copy").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var text = b.parentElement.querySelector("pre").textContent;
+      var done = function (label) { b.textContent = label; setTimeout(function () { b.textContent = "Copy"; }, 1600); };
+      try {
+        navigator.clipboard.writeText(text).then(function () { done("Copied"); }, function () { done("Select and copy"); });
+      } catch (err) { done("Select and copy"); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
